@@ -1,7 +1,7 @@
 :root {
     --bg-color: #000000;
     --text-color: #ffffff;
-    --accent-color: #C35671;
+    --accent-color: #FF0D2C;
     --card-bg: #000000;
 }
 
@@ -13,19 +13,29 @@ body {
     line-height: 1.6;
 }
 
-.emphasize {
-    font-weight: bold;
-    color: var(--accent-color);
+h1 {
+   font-family: Blackout Two AM;
 }
 
-.my-hide {
-   color: var(--bg-color);
+h3 {
+    font-family: Nippo;
+    font-weight: 400;
 }
 
 header {
     text-align: center;
     padding: 2rem;
     border-bottom: 1px solid var(--card-bg);
+}
+
+.emphasize {
+    color: var(--accent-color);
+}
+
+#linkTitle {
+   display: inline-block;
+   padding: 10px 20px;
+   margin:15px;
 }
 
 .grid-layout {
@@ -45,4 +55,94 @@ header {
         color: var(--accent-color);
         margin-top: 0;
     }
+}
+
+#linkTitle {
+    margin-top: 30%;
+}
+
+@font-face {
+    font-family: 'Blackout Midnight';
+    src: url('../fonts/blackout_master/blackout_midnight-webfont.woff') format('woff'),
+         url('../fonts/blackout_master/blackout_midnight-webfont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Blackout Sunrise';
+    src: url('../fonts/blackout_master/blackout_sunrise-webfont.woff') format('woff'),
+         url('../fonts/blackout_master/blackout_sunrise-webfont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Blackout Two AM';
+    src: url('../fonts/blackout_master/blackout_two_am-webfont.woff') format('woff'),
+         url('../fonts/blackout_master/blackout_two_am-webfont.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Courbe Sans';
+    src: url('../fonts/courbe_sans/CourbeSans.ttf.ttf') format('truetype'),
+         url('../fonts/courbe_sans/CourbeSans.otf.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nippo';
+    src: url('../fonts/nippo_complete/Nippo-Extralight.woff2') format('woff2'),
+         url('../fonts/nippo_complete/Nippo-Extralight.woff') format('woff'),
+         url('../fonts/nippo_complete/Nippo-Extralight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nippo';
+    src: url('../fonts/nippo_complete/Nippo-Light.woff2') format('woff2'),
+         url('../fonts/nippo_complete/Nippo-Light.woff') format('woff'),
+         url('../fonts/nippo_complete/Nippo-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nippo';
+    src: url('../fonts/nippo_complete/Nippo-Regular.woff2') format('woff2'),
+         url('../fonts/nippo_complete/Nippo-Regular.woff') format('woff'),
+         url('../fonts/nippo_complete/Nippo-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nippo';
+    src: url('../fonts/nippo_complete/Nippo-Medium.woff2') format('woff2'),
+         url('../fonts/nippo_complete/Nippo-Medium.woff') format('woff'),
+         url('../fonts/nippo_complete/Nippo-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Nippo';
+    src: url('../fonts/nippo_complete/Nippo-Bold.woff2') format('woff2'),
+         url('../fonts/nippo_complete/Nippo-Bold.woff') format('woff'),
+         url('../fonts/nippo_complete/Nippo-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
 }
