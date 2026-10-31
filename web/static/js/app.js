@@ -1,7 +1,8 @@
-/* s11o.me — entrance dice modal
-   A 3D CSS die (adapted from the roll-dice project) rolls once when the page
-   loads, lands on a number, sends the visitor to the matching section and the
-   modal fades away, leaving the portfolio clean. */
+/* s11o.me — dice interactions
+   Entrance modal: the 3D die rolls once quickly, lands on a number, sends the
+   visitor to the matching section and the modal fades away.
+   Section V: the die spins forever; clicking it makes it spin faster, stops it
+   on a face and redirects to a random section of the page. */
 (() => {
     'use strict';
 
@@ -31,7 +32,7 @@
     };
 
     const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const ROLL_MS = 3000;    // matches the "rolling" keyframes duration
+    const ROLL_MS = 1800;    // entrance tumble duration (matches the rolling keyframes)
     const SETTLE_MS = 1050;  // 1s transform transition + a beat
     const OUTRO_MS = 700;    // modal fade before removal
 
@@ -41,8 +42,7 @@
     if (face === 1) face = 2 + Math.floor(Math.random() * 5);
     let finished = false;
 
-    function redirect() {
-        const targetId = SECTION_BY_FACE[face];
+    function scrollToId(targetId) {
         const target = document.getElementById(targetId);
         if (target) {
             target.scrollIntoView({
@@ -50,6 +50,10 @@
                 block: 'start',
             });
         }
+    }
+
+    function redirect() {
+        scrollToId(SECTION_BY_FACE[face]);
     }
 
     function settleDie() {
@@ -82,50 +86,50 @@
     } else {
         // let the modal fade in for a beat, then roll
         window.setTimeout(() => {
-            dice.style.animation = 'rolling 3s';
+            dice.style.animation = `rolling ${ROLL_MS}ms`;
         }, 250);
         window.setTimeout(settleDie, 250 + ROLL_MS + 50);
         window.setTimeout(finish, 250 + ROLL_MS + 50 + SETTLE_MS);
     }
 
-    /* ── roll-the-dice section ──────────────────────────────── */
+    /* ── roll-the-dice section: endless spin, click to take a chance ── */
 
     const sectionDice = document.getElementById('dice3dRoll');
-    const rollResult = document.getElementById('rollResult');
 
-    if (sectionDice && rollResult) {
+    if (sectionDice) {
         let sectionLocked = false;
-        const HINT = 'the die never stops — click it to see where it takes you';
 
         function resumeSpin() {
             sectionLocked = false;
-            rollResult.textContent = HINT;
             if (!REDUCED_MOTION) {
                 sectionDice.style.animation = 'spin-die 4s linear infinite';
             }
         }
 
-        // clicking the die stops it on a face and sends the visitor there
+        // clicking makes the die spin faster, then it stops on a face and
+        // sends the visitor to a random section (never its own, so the page
+        // always visibly moves from the top to the bottom)
         function takeChance() {
             if (sectionLocked) return;
             sectionLocked = true;
 
-            const rolledFace = 1 + Math.floor(Math.random() * 6);
-            sectionDice.style.animation = 'none';
-            sectionDice.style.transform = FINAL_TRANSFORM[rolledFace];
-            rollResult.textContent = `you rolled a ${rolledFace}`;
+            if (!REDUCED_MOTION) {
+                sectionDice.style.animation = 'spin-die 0.35s linear infinite';
+            }
 
             window.setTimeout(() => {
-                const targetId = SECTION_BY_FACE[rolledFace];
-                const target = document.getElementById(targetId);
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: REDUCED_MOTION ? 'auto' : 'smooth',
-                        block: 'start',
-                    });
-                }
-                window.setTimeout(resumeSpin, 900);
-            }, 1050);
+                let rolledFace = 1 + Math.floor(Math.random() * 6);
+                if (rolledFace === 5) rolledFace = 1 + Math.floor(Math.random() * 6);
+                if (rolledFace === 5) rolledFace = 4;
+
+                sectionDice.style.animation = 'none';
+                sectionDice.style.transform = FINAL_TRANSFORM[rolledFace];
+
+                window.setTimeout(() => {
+                    scrollToId(SECTION_BY_FACE[rolledFace]);
+                    window.setTimeout(resumeSpin, 1100);
+                }, REDUCED_MOTION ? 0 : 1050);
+            }, REDUCED_MOTION ? 0 : 900);
         }
 
         sectionDice.addEventListener('click', takeChance);

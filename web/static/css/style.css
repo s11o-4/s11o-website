@@ -443,9 +443,10 @@ button:focus-visible {
 
 .about-facts li {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.75rem 0;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.75rem;
+    padding: 0.8rem 0;
     border-bottom: 1px dashed rgba(147, 137, 122, 0.28);
     font-size: 1.15rem;
 }
@@ -459,8 +460,15 @@ button:focus-visible {
     white-space: nowrap;
 }
 
+.about-facts b::after {
+    content: "—";
+    color: var(--dim);
+    margin-left: 0.55rem;
+    letter-spacing: 0;
+}
+
 .about-facts span {
-    text-align: right;
+    text-align: left;
     color: var(--ink);
 }
 
@@ -475,6 +483,29 @@ button:focus-visible {
     align-items: center;
     justify-content: center;
     gap: 1.6rem;
+}
+
+.stack-marquee {
+    flex: 1 1 420px;
+    max-width: 780px;
+    overflow: hidden;
+    padding-top: 3.2rem;    /* keeps the hover tooltips visible inside overflow:hidden */
+    margin-top: -3.2rem;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+}
+
+.stack-marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
 }
 
 .showcase-divider {
@@ -536,7 +567,7 @@ button:focus-visible {
 .stack-chips {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 0.7rem 0 0;  /* trailing padding keeps the marquee loop seamless */
     display: flex;
     flex-wrap: wrap;
     gap: 0.7rem;
@@ -546,8 +577,8 @@ button:focus-visible {
     position: relative;
     display: grid;
     place-items: center;
-    width: 3.4rem;
-    height: 3.4rem;
+    width: 4rem;
+    height: 4rem;
     border: 1px solid rgba(251, 12, 44, 0.55);
     border-radius: 999px;
     color: var(--blood);
@@ -556,8 +587,8 @@ button:focus-visible {
 }
 
 .stack-chips li svg {
-    width: 1.9rem;
-    height: 1.9rem;
+    width: 2.4rem;
+    height: 2.4rem;
     display: block;
 }
 
@@ -809,19 +840,6 @@ button:focus-visible {
     to { transform: rotateX(360deg) rotateY(360deg); }
 }
 
-.roll-result {
-    margin-top: 10px;
-    color: var(--ink);
-    font-size: 1.2rem;
-    letter-spacing: 0.06em;
-    min-height: 1.4em;
-    text-align: center;
-}
-
-.roll-result:empty {
-    visibility: hidden;
-}
-
 /* ── contact ────────────────────────────────────────────────── */
 
 .contact-banner {
@@ -970,6 +988,16 @@ button:focus-visible {
     .dice3d {
         transition: none;
         animation: none !important;
+    }
+
+    .marquee-track {
+        animation: none;
+        flex-wrap: wrap;
+        width: auto;
+    }
+
+    .marquee-track .stack-chips[aria-hidden="true"] {
+        display: none;
     }
 
     .dice-modal.done {
