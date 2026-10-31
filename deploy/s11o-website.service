@@ -1,0 +1,23 @@
+[Unit]
+Description=s11o.me portfolio site
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# TODO: replace root with your server user if you prefer
+User=root
+WorkingDirectory=/opt/s11o-website
+ExecStart=/opt/s11o-website/s11o-website
+Restart=always
+RestartSec=3
+Environment=PORT=8080
+
+# hardening (the app only reads its embedded assets)
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

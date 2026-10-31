@@ -3,29 +3,180 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>LOCAL</title>
+        <title>s11o — portfolio</title>
+        <meta name="description" content="Portfolio of Rubén Siloé Reyes Vallejo — fullstack software engineer. Retro-gothic personal site with projects, CV and music." />
+        <meta property="og:title" content="s11o — portfolio of Rubén Siloé Reyes" />
+        <meta property="og:description" content="Portfolio of Rubén Siloé Reyes Vallejo — fullstack software engineer. Retro-gothic personal site with projects, CV and music." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.s11o.me/" />
+        <meta property="og:image" content="https://s11o.me/static/img/og-cover.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
         <link rel="stylesheet" href="/static/css/style.css" />
     </head>
     <body>
-        <header>
-            <h1>this is the <a id="linkTitle" class="emphasize" href="http://s11o.me/">s11o.me</a> website</h1>
-            <h3>what do you want?</h3>
-            <span>Una animacion en pixel art de unos dados embrujados</span>
-        </header>
-        <main>
-            <ol>
-                <li class="emphasize">roll the dice</li>
-                <li class="emphasize">know you</li>
-                <li class="emphasize">CV</li>
-                <li>projects</li>
-                <li>formal photo</li>
-                <li>informal photo</li>
-                <li>Your music!!! :3</li>
-            </ol>
+        <div class="grain" aria-hidden="true"></div>
+        <div class="scanlines" aria-hidden="true"></div>
+
+        <main id="top">
+            <section class="hero" id="dice">
+                <h1 class="hero-title reveal"><a href="https://www.s11o.me/">s11o.me</a></h1>
+
+                <div class="dice-stage reveal">
+                    <canvas
+                        id="diceCanvas"
+                        width="640"
+                        height="320"
+                        role="img"
+                        aria-label="A pixel-art haunted die. Press the button below to roll it."
+                    ></canvas>
+                    <button id="rollButton" class="roll-button" type="button">roll the dice</button>
+                </div>
+
+                <a class="scroll-cue" href="#about"><span></span>descend</a>
+            </section>
+
+            <section class="section" id="about">
+                <h2 class="section-title reveal"><span class="numeral">II.</span> about me</h2>
+                <div class="about-grid">
+                    <figure class="about-portrait reveal">
+                        <img src="/static/img/portrait.webp" alt="Portrait of Rubén Siloé Reyes Vallejo" />
+                        <figcaption class="caption">Rubén Siloé Reyes</figcaption>
+                    </figure>
+                    <div class="about-text reveal">
+                        <p class="lead">Fullstack Software Engineer — two years building enterprise systems for the insurance sector.</p>
+                        <p>
+                            I work with React, Angular, Java, TypeScript, and Elixir, with a strong
+                            algorithmic foundation from competitive programming (ICPC Regionals; former
+                            lead of Tecmilenio's BugBusters team). Right now I am expanding my backend
+                            skills in Go.
+                        </p>
+                        <ul class="about-facts">
+                            <li><b>name</b><span>Rubén Siloé Reyes Vallejo</span></li>
+                            <li><b>haunts</b><span>Toluca, Mexico</span></li>
+                            <li><b>craft</b><span>Fullstack Software Engineer</span></li>
+                            <li><b>currently</b><span>expanding backend skills in Go</span></li>
+                            <li><b>languages</b><span>Spanish (native) / English (working)</span></li>
+                        </ul>
+                        <p class="stack-label">tech stack</p>
+                        <ul class="stack-chips">
+                            <li>React</li>
+                            <li>Angular</li>
+                            <li>TypeScript</li>
+                            <li>Elixir</li>
+                            <li>Java</li>
+                            <li>Spring Boot</li>
+                            <li>Docker</li>
+                            <li>Kubernetes</li>
+                            <li>Redis</li>
+                            <li>Go (in progress)</li>
+                        </ul>
+                        <div class="about-links">
+                            <a class="link-blood" href="https://github.com/s11o-4" target="_blank" rel="noopener">github</a>
+                            <a class="link-blood" href="https://www.linkedin.com/in/rubén-reyes-18a45b15a" target="_blank" rel="noopener">linkedin</a>
+                            <a class="link-blood" href="mailto:rbnsilo@gmail.com">email</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── III. CV ───────────────────────────────────────────── -->
+            <section class="section" id="cv">
+                <h2 class="section-title reveal"><span class="numeral">III.</span> cv</h2>
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <span class="year">feb 2024 – nov 2025</span>
+                        <div>
+                            <h3>Fullstack Software Engineer — Vordutec</h3>
+                            <ul class="cv-bullets">
+                                <li>Delivered Compass, a fully TypeScript insurance platform (Next.js frontend) for a Costa Rica–based client.</li>
+                                <li>Built the Angular frontend for Masterhub (Elixir backend) and Brickstack (Elixir backend built end-to-end by me, shared Angular/TypeScript frontend work).</li>
+                                <li>Owned "Póliza Amigable" end-to-end: a Spring Boot backend with a PDF generation engine, plus the Angular/TypeScript frontend, for Qualitas Perú.</li>
+                                <li>Supported refactors on PIFQ and across other Java, Angular, and Elixir codebases; deployed services with Docker and Kubernetes.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="timeline-item reveal">
+                        <span class="year">aug 2022 – aug 2026</span>
+                        <div>
+                            <h3>B.Eng. in Software Engineering — Tecmilenio University</h3>
+                            <p>ICPC Regionals; former lead of Tecmilenio's BugBusters team.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- ── IV. PROJECTS ──────────────────────────────────────── -->
+            <section class="section" id="projects">
+                <h2 class="section-title reveal"><span class="numeral">IV.</span> projects</h2>
+                <div class="project-grid">
+                    <article class="card reveal">
+                        <div class="thumb">
+                            <img src="/static/img/project-1.svg" alt="Pixel castle icon" />
+                        </div>
+                        <h3>Personal Portfolio</h3>
+                        <p>Go &amp; TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.</p>
+                        <a class="card-link" href="https://www.s11o.me/" target="_blank" rel="noopener">www.s11o.me</a>
+                    </article>
+                    <article class="card reveal">
+                        <div class="thumb">
+                            <img src="/static/img/project-2.svg" alt="Pixel moon icon" />
+                        </div>
+                        <h3>Facial Expression Detection</h3>
+                        <p>TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="thumb">
+                            <img src="/static/img/project-4.svg" alt="Pixel skull icon" />
+                        </div>
+                        <h3>Code Generation Microservice</h3>
+                        <p>Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ── V. MUSIC ─────────────────────────────────────────── -->
+            <section class="section" id="music">
+                <h2 class="section-title reveal"><span class="numeral">V.</span> your music!!! :3</h2>
+                <div class="music-grid">
+                    <article class="track reveal">
+                        <div class="track-art" aria-hidden="true">&#9834;</div>
+                        <h3>Track1</h3>
+                        <p>Probably soon</p>
+                        <a class="card-link" href="#">s11o.me</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="contact">
+                <h2 class="section-title reveal"><span class="numeral">VI.</span> contact</h2>
+                <div class="contact-banner reveal">
+                    <img class="contact-photo" src="/static/img/portrait.webp" alt="Rubén Siloé Reyes Vallejo" />
+                    <p>Commissions, freelance work, or just to say hi — Toluca, Mexico</p>
+                    <a class="roll-button" href="mailto:rbnsilo@gmail.com">rbnsilo@gmail.com</a>
+                    <div class="contact-links">
+                        <a class="link-blood" href="https://github.com/s11o-4" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            github
+                        </a>
+                        <a class="link-blood" href="https://www.linkedin.com/in/rubén-reyes-18a45b15a" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+                            linkedin
+                        </a>
+                        <a class="link-blood" href="https://www.s11o.me/" target="_blank" rel="noopener">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.4 9h17.2M3.4 15h17.2"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/></svg>
+                            www.s11o.me
+                        </a>
+                    </div>
+                </div>
+            </section>
         </main>
+
+        <footer class="site-footer">
+            <p class="footnote">&copy; <span id="year">2026</span> Rubén Siloé Reyes Vallejo — s11o.me</p>
+        </footer>
+
+        <script src="/static/js/app.js"></script>
     </body>
-    <footer>
-        <span>*commision de arte</span>
-       <span>This was made by a human! >.<</span>
-    </footer>
 </html>

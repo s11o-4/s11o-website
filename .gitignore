@@ -1,0 +1,16 @@
+# Secrets — never commit these
+*.pem
+*.key
+id_ed25519*
+github
+github.pub
+.env
+.env.*
+
+# Build output
+build/
+*.exe
+*.test
+
+# OS junk
+.DS_Store
