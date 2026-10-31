@@ -34,6 +34,7 @@ body {
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-body);
+    font-size: 1.0625rem;
     font-weight: 300;
     line-height: 1.75;
     letter-spacing: 0.02em;
@@ -158,24 +159,146 @@ button:focus-visible {
     99% { opacity: 1; }
 }
 
-/* ── dice stage ─────────────────────────────────────────────── */
+/* ── entrance dice modal ─────────────────────────────────────── */
 
-.dice-stage {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.9rem;
-    position: relative;
-    width: 100%;
-    max-width: 660px;
+.dice-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgba(5, 1, 2, 0.58);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    cursor: pointer;
+    animation: modal-in 0.5s ease both;
 }
 
-#diceCanvas {
-    width: min(100%, 640px);
-    height: auto;
-    display: block;
+.dice-modal.done {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.65s ease;
+}
+
+.dice-modal-stage {
+    width: min(92vw, 560px);
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    animation: stage-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes stage-in {
+    from { transform: scale(1.14); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ── 3D die (adapted from the roll-dice project) ───────────── */
+
+.dice3d-wrap {
+    perspective: 800px;
+    transform: scale(clamp(1.1, 3vw, 1.45));
+    filter: drop-shadow(0 0 34px rgba(251, 12, 44, 0.18));
+}
+
+.dice3d {
+    position: relative;
+    width: 100px;
+    height: 100px;
     cursor: pointer;
-    image-rendering: pixelated;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+
+@keyframes rolling {
+    50% {
+        transform: rotateX(455deg) rotateY(455deg);
+    }
+}
+
+.dice3d-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    border: 4px solid rgba(251, 12, 44, 0.32);
+    transform-style: preserve-3d;
+    background: linear-gradient(145deg, #1d1f25, #0b0b0e);
+}
+
+.dice3d-face::before {
+    position: absolute;
+    content: "";
+    inset: 0;
+    border-radius: inherit;
+    background: #090103;
+    transform: translateZ(-1px);
+}
+
+.dice3d-face::after {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.dice3d .front {
+    transform: translateZ(50px);
+}
+.dice3d .back {
+    transform: rotateX(180deg) translateZ(50px);
+}
+.dice3d .top {
+    transform: rotateX(90deg) translateZ(50px);
+}
+.dice3d .bottom {
+    transform: rotateX(-90deg) translateZ(50px);
+}
+.dice3d .right {
+    transform: rotateY(90deg) translateZ(50px);
+}
+.dice3d .left {
+    transform: rotateY(-90deg) translateZ(50px);
+}
+
+.dice3d .front::after {
+    width: 30px;
+    height: 30px;
+    background: var(--blood);
+    box-shadow:
+        0 0 16px rgba(251, 12, 44, 0.9),
+        0 0 42px rgba(251, 12, 44, 0.5);
+    margin: -15px;
+}
+.dice3d .back::after {
+    margin: -35px 0 0 -30px;
+    box-shadow: 40px 0, 0 25px, 40px 25px, 0 50px, 40px 50px;
+}
+.dice3d .top::after {
+    margin: -30px 0 0 -30px;
+    box-shadow: 40px 40px;
+}
+.dice3d .bottom::after {
+    margin: -36px;
+    box-shadow: 26px 26px, 52px 52px, 52px 0, 0 52px;
+}
+.dice3d .right::after {
+    margin: -30px;
+    box-shadow: 40px 0px, 0px 40px, 40px 40px;
+}
+.dice3d .left::after {
+    margin: -35px;
+    box-shadow: 25px 25px, 50px 50px;
 }
 
 .dice-note {
@@ -189,7 +312,7 @@ button:focus-visible {
 .roll-button {
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     color: #ffffff;
     background: transparent;
     border: 2px solid var(--blood);
@@ -249,7 +372,7 @@ button:focus-visible {
 .section-title {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
     line-height: 1.15;
     display: flex;
     align-items: center;
@@ -273,7 +396,7 @@ button:focus-visible {
 }
 
 .section .lead {
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     color: var(--ink);
 }
 
@@ -305,7 +428,7 @@ button:focus-visible {
     text-align: center;
     padding-top: 0.7rem;
     color: var(--dim);
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
 }
@@ -327,7 +450,7 @@ button:focus-visible {
     gap: 1rem;
     padding: 0.65rem 0;
     border-bottom: 1px dashed rgba(147, 137, 122, 0.28);
-    font-size: 0.95rem;
+    font-size: 1.05rem;
 }
 
 .about-facts b {
@@ -335,7 +458,7 @@ button:focus-visible {
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     white-space: nowrap;
 }
 
@@ -355,7 +478,7 @@ button:focus-visible {
     text-decoration: none;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     border-bottom: 1px solid rgba(251, 12, 44, 0.4);
     padding-bottom: 2px;
     transition: border-color 0.2s ease, text-shadow 0.2s ease;
@@ -371,7 +494,7 @@ button:focus-visible {
     color: var(--blood);
     text-transform: uppercase;
     letter-spacing: 0.22em;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
 }
 
 .stack-chips {
@@ -387,7 +510,7 @@ button:focus-visible {
     border: 1px solid rgba(251, 12, 44, 0.5);
     border-radius: 999px;
     padding: 0.28rem 0.95rem;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     letter-spacing: 0.08em;
     color: var(--ink);
     background: var(--panel-deep);
@@ -425,7 +548,7 @@ button:focus-visible {
 
 .timeline-item .year {
     color: var(--blood);
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
 }
@@ -433,7 +556,7 @@ button:focus-visible {
 .timeline-item h3 {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.3rem;
+    font-size: 1.45rem;
     margin: 0.15rem 0 0.3rem;
     color: #ffffff;
 }
@@ -441,13 +564,13 @@ button:focus-visible {
 .timeline-item p {
     margin: 0;
     color: var(--dim);
-    font-size: 0.95rem;
+    font-size: 1.05rem;
 }
 
 .cv-note {
     margin-top: 1.4rem;
     color: var(--dim);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .cv-bullets {
@@ -460,7 +583,7 @@ button:focus-visible {
     position: relative;
     padding: 0.15rem 0 0.15rem 1.15rem;
     color: var(--dim);
-    font-size: 0.93rem;
+    font-size: 1.05rem;
 }
 
 .cv-bullets li::before {
@@ -534,7 +657,7 @@ button:focus-visible {
 .card h3 {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     margin: 0 0 0.5rem;
     color: #ffffff;
 }
@@ -542,7 +665,7 @@ button:focus-visible {
 .card p {
     margin: 0 0 1.1rem;
     color: var(--dim);
-    font-size: 0.92rem;
+    font-size: 1.02rem;
 }
 
 .card-link {
@@ -550,7 +673,7 @@ button:focus-visible {
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: 0.74rem;
+    font-size: 0.82rem;
     transition: text-shadow 0.2s ease;
 }
 
@@ -598,7 +721,7 @@ button:focus-visible {
 .track h3 {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.15rem;
+    font-size: 1.3rem;
     margin: 0 0 0.4rem;
     color: #ffffff;
 }
@@ -606,7 +729,7 @@ button:focus-visible {
 .track p {
     margin: 0 0 1rem;
     color: var(--dim);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 /* ── contact ────────────────────────────────────────────────── */
@@ -642,7 +765,7 @@ button:focus-visible {
     font-weight: 400;
     letter-spacing: 0.18em;
     text-transform: none;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
 }
 
 .contact-photo {
@@ -689,7 +812,7 @@ button:focus-visible {
 }
 
 .site-footer .footnote {
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: #6d6456;
@@ -738,6 +861,20 @@ button:focus-visible {
     .hero-title,
     .scroll-cue span {
         animation: none;
+    }
+
+    .dice-modal,
+    .dice-modal-stage {
+        animation: none;
+    }
+
+    .dice3d {
+        transition: none;
+        animation: none !important;
+    }
+
+    .dice-modal.done {
+        transition: none;
     }
 
     .reveal {

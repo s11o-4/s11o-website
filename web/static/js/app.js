@@ -1,189 +1,16 @@
-/* s11o.me — haunted pixel die
-   One die with ghost/skull pips, roll animation and floating pixel souls.
-   Rolling it sends the visitor to the section matching the face.
-   Pure canvas, no dependencies. */
+/* s11o.me — entrance dice modal
+   A 3D CSS die (adapted from the roll-dice project) rolls once when the page
+   loads, lands on a number, sends the visitor to the matching section and the
+   modal fades away, leaving the portfolio clean. */
 (() => {
     'use strict';
 
-    const canvas = document.getElementById('diceCanvas');
-    const button = document.getElementById('rollButton');
-    if (!canvas || !button) return;
+    const dice = document.getElementById('dice3d');
+    const modal = document.getElementById('diceModal');
+    if (!dice || !modal) return;
 
-    const ctx = canvas.getContext('2d');
-    const W = 640; // logical width (CSS scales it responsively)
-    const H = 320; // logical height
-
-    // crisp pixels on hi-dpi screens
-    function setupCanvas() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = W * dpr;
-        canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.imageSmoothingEnabled = false;
-    }
-    setupCanvas();
-
-    /* ── tiny pixel sprites ─────────────────────────────────── */
-
-    const SPRITES = {
-        skull: [
-            '01110',
-            '11111',
-            '10101',
-            '11111',
-            '01110',
-        ],
-        ghost: [
-            '01110',
-            '11111',
-            '10101',
-            '11111',
-            '11111',
-            '10101',
-        ],
-    };
-
-    function makeSprite(rows) {
-        const h = rows.length;
-        const w = rows[0].length;
-        const c = document.createElement('canvas');
-        c.width = w;
-        c.height = h;
-        const g = c.getContext('2d');
-        g.imageSmoothingEnabled = false;
-        rows.forEach((row, y) => {
-            for (let x = 0; x < w; x++) {
-                if (row[x] === '1') {
-                    g.fillStyle = '#f0e6e4';
-                    g.fillRect(x, y, 1, 1);
-                }
-            }
-        });
-        return c;
-    }
-
-    const skull = makeSprite(SPRITES.skull);
-    const ghost = makeSprite(SPRITES.ghost);
-
-    /* ── die state ──────────────────────────────────────────── */
-
-    const SIZE = 170;
-    const die = { x: 0, y: 0, face: 3, tilt: -0.06, glow: 0 };
-
-    function layout() {
-        die.x = W / 2;
-        die.y = H / 2 - SIZE * 0.06;
-    }
-    layout();
-
-    // standard dice pip layouts on a -1..1 grid
-    const PIPS = {
-        1: [[0, 0]],
-        2: [[-1, -1], [1, 1]],
-        3: [[-1, -1], [0, 0], [1, 1]],
-        4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
-        5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
-        6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]],
-    };
-
-    function drawPip(x, y, r) {
-        ctx.drawImage(ghost, x - r, y - r * 1.2, r * 2, r * 2.4);
-    }
-
-    function drawDie(d, bob, flash) {
-        ctx.save();
-        ctx.translate(d.x, d.y + bob);
-        ctx.rotate(d.tilt);
-
-        // floor shadow
-        ctx.save();
-        ctx.translate(0, SIZE * 0.22);
-        ctx.rotate(-d.tilt);
-        ctx.fillStyle = 'rgba(251, 12, 44, 0.10)';
-        ctx.fillRect(-SIZE / 2 + 8, -SIZE / 2 + 8, SIZE - 16, SIZE - 16);
-        ctx.restore();
-
-        if (flash) {
-            ctx.shadowColor = '#fb0c2c';
-            ctx.shadowBlur = 34;
-        }
-
-        // body
-        ctx.fillStyle = '#141519';
-        ctx.fillRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE);
-        ctx.strokeStyle = flash ? '#fb0c2c' : '#2e2b26';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE);
-        ctx.shadowBlur = 0;
-
-        // bevel
-        ctx.fillStyle = '#1d1f25';
-        ctx.fillRect(-SIZE / 2 + 7, -SIZE / 2 + 7, SIZE - 14, SIZE - 14);
-
-        // face plate
-        const inset = 22;
-        ctx.fillStyle = '#0b0b0e';
-        ctx.fillRect(-SIZE / 2 + inset, -SIZE / 2 + inset, SIZE - inset * 2, SIZE - inset * 2);
-        ctx.strokeStyle = 'rgba(240, 230, 228, 0.14)';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(-SIZE / 2 + inset, -SIZE / 2 + inset, SIZE - inset * 2, SIZE - inset * 2);
-
-        // ghost pips
-        const gap = (SIZE - inset * 2) / 3.4;
-        const pips = PIPS[d.face] || PIPS[6];
-        for (const [gx, gy] of pips) {
-            drawPip(gx * gap, gy * gap, gap * 0.24);
-        }
-
-        // curse aura
-        if (d.glow > 0.02) {
-            ctx.strokeStyle = `rgba(251, 12, 44, ${d.glow.toFixed(3)})`;
-            ctx.lineWidth = 2;
-            ctx.strokeRect(-SIZE / 2 - 9, -SIZE / 2 - 9, SIZE + 18, SIZE + 18);
-        }
-
-        ctx.restore();
-    }
-
-    /* ── particles (freed souls) ────────────────────────────── */
-
-    const particles = [];
-
-    function spawnBurst(x, y) {
-        for (let i = 0; i < 18; i++) {
-            particles.push({
-                x,
-                y,
-                vx: (Math.random() - 0.5) * 2.4,
-                vy: -(0.6 + Math.random() * 1.7),
-                life: 1,
-                size: 3 + Math.floor(Math.random() * 3),
-                red: Math.random() < 0.45,
-            });
-        }
-    }
-
-    function drawParticles() {
-        for (let i = particles.length - 1; i >= 0; i--) {
-            const pt = particles[i];
-            pt.x += pt.vx;
-            pt.y += pt.vy;
-            pt.life -= 0.016;
-            if (pt.life <= 0) {
-                particles.splice(i, 1);
-                continue;
-            }
-            ctx.globalAlpha = Math.max(0, pt.life);
-            ctx.fillStyle = pt.red ? '#fb0c2c' : '#f0e6e4';
-            ctx.fillRect(Math.round(pt.x), Math.round(pt.y), pt.size, pt.size);
-        }
-        ctx.globalAlpha = 1;
-    }
-
-    /* ── roll animation ─────────────────────────────────────── */
-
-    // each die face points at one of the six sections:
-    // 1 → hero/dice, 2 → know you, 3 → cv, 4 → projects, 5 → music, 6 → contact
+    /* each die face points at one of the six sections:
+       1 → hero/dice, 2 → about, 3 → cv, 4 → projects, 5 → music, 6 → contact */
     const SECTION_BY_FACE = {
         1: 'dice',
         2: 'about',
@@ -193,112 +20,73 @@
         6: 'contact',
     };
 
-    let roll = null;
-    let hasRolled = false;
-    let rollRedirect = false;
+    // rotations that show each face (same mapping as the roll-dice project)
+    const FINAL_TRANSFORM = {
+        1: 'rotateX(0deg) rotateY(0deg)',
+        2: 'rotateX(-90deg) rotateY(0deg)',
+        3: 'rotateX(0deg) rotateY(90deg)',
+        4: 'rotateX(0deg) rotateY(-90deg)',
+        5: 'rotateX(90deg) rotateY(0deg)',
+        6: 'rotateX(180deg) rotateY(0deg)',
+    };
 
-    function startRoll(userInitiated = false) {
-        if (roll) return;
-        hasRolled = true;
-        rollRedirect = userInitiated;
-        roll = {
-            start: performance.now(),
-            dur: 1300,
-            from: die.face,
-            to: 1 + Math.floor(Math.random() * 6),
-        };
-    }
+    const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ROLL_MS = 3000;    // matches the "rolling" keyframes duration
+    const SETTLE_MS = 1050;  // 1s transform transition + a beat
+    const OUTRO_MS = 700;    // modal fade before removal
 
-    function updateRoll(now) {
-        if (!roll) return;
-        const p = Math.min(1, (now - roll.start) / roll.dur);
-        const ease = 1 - Math.pow(1 - p, 3); // easeOutCubic
-        const spin = Math.floor(ease * 10);
+    const face = 1 + Math.floor(Math.random() * 6);
+    let finished = false;
 
-        die.face = 1 + ((roll.from - 1 + spin) % 6);
-        die.tilt = -0.06 + Math.sin(p * Math.PI * 6) * (1 - p) * 0.5;
-        die.glow = (1 - p) * 0.55;
-
-        const bob = Math.sin(p * Math.PI * 6) * (1 - p) * 12;
-        const flash = p < 0.45;
-
-        ctx.clearRect(0, 0, W, H);
-        drawBackdrop(now);
-        drawDie(die, bob, flash);
-        drawParticles();
-
-        if (p >= 1) {
-            die.face = roll.to;
-            die.glow = 0;
-            spawnBurst(die.x, die.y - SIZE * 0.35);
-
-            // when the visitor rolled on purpose, the die sends them to the section
-            const targetId = SECTION_BY_FACE[roll.to];
-            const redirect = rollRedirect;
-            roll = null;
-            rollRedirect = false;
-
-            if (redirect && targetId) {
-                setTimeout(() => {
-                    const target = document.getElementById(targetId);
-                    if (target) {
-                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    }
-                }, 750);
-            }
+    function redirect() {
+        const targetId = SECTION_BY_FACE[face];
+        const target = document.getElementById(targetId);
+        if (target) {
+            target.scrollIntoView({
+                behavior: REDUCED_MOTION ? 'auto' : 'smooth',
+                block: 'start',
+            });
         }
     }
 
-    /* ── backdrop: oxblood halo + wandering wisps ───────────── */
-
-    function drawBackdrop(now) {
-        const cx = W / 2;
-        const cy = H / 2;
-        const grad = ctx.createRadialGradient(cx, cy, 20, cx, cy, 210);
-        grad.addColorStop(0, 'rgba(115, 1, 2, 0.26)');
-        grad.addColorStop(1, 'rgba(115, 1, 2, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, W, H);
-
-        const t = now / 900;
-        for (let i = 0; i < 5; i++) {
-            const wx = cx + Math.sin(t + i * 2.1) * 95 + i * 24 - 48;
-            const wy = cy - 108 + Math.cos(t * 0.8 + i * 1.7) * 16;
-            ctx.globalAlpha = 0.10 + 0.05 * Math.sin(t + i);
-            ctx.drawImage(skull, wx - 3, wy - 3, 6, 6);
-        }
-        ctx.globalAlpha = 1;
+    function settleDie() {
+        dice.style.animation = 'none';
+        dice.style.transform = FINAL_TRANSFORM[face];
     }
 
-    /* ── main loop ──────────────────────────────────────────── */
-
-    function loop(now) {
-        updateRoll(now);
-        if (!roll) {
-            ctx.clearRect(0, 0, W, H);
-            drawBackdrop(now);
-            drawDie(die, 0, false);
-            drawParticles();
-        }
-        requestAnimationFrame(loop);
+    function finish() {
+        if (finished) return;
+        finished = true;
+        redirect();
+        modal.classList.add('done');
+        window.setTimeout(() => modal.remove(), OUTRO_MS);
     }
 
-    /* ── interactions ───────────────────────────────────────── */
+    // clicking the backdrop or pressing Escape skips to the outro
+    function skipToEnd() {
+        if (finished) return;
+        settleDie();
+        window.setTimeout(finish, 550);
+    }
+    modal.addEventListener('click', skipToEnd);
+    window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') skipToEnd();
+    });
 
-    button.addEventListener('click', () => startRoll(true));
-    canvas.addEventListener('click', () => startRoll(true));
+    if (REDUCED_MOTION) {
+        settleDie();
+        window.setTimeout(finish, 650);
+    } else {
+        // let the modal fade in for a beat, then roll
+        window.setTimeout(() => {
+            dice.style.animation = 'rolling 3s';
+        }, 250);
+        window.setTimeout(settleDie, 250 + ROLL_MS + 50);
+        window.setTimeout(finish, 250 + ROLL_MS + 50 + SETTLE_MS);
+    }
 
-    // first time the die is seen, it rolls by itself (no redirect)
-    const diceObserver = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-            if (entry.isIntersecting && !hasRolled) {
-                startRoll();
-            }
-        }
-    }, { threshold: 0.4 });
-    diceObserver.observe(canvas);
+    /* ── reveal-on-scroll for sections ──────────────────────── */
 
-    // reveal-on-scroll for sections
     const revealObserver = new IntersectionObserver((entries) => {
         for (const entry of entries) {
             if (entry.isIntersecting) {
@@ -312,6 +100,4 @@
     // footer year
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-    requestAnimationFrame(loop);
 })();

@@ -18,20 +18,24 @@
         <div class="grain" aria-hidden="true"></div>
         <div class="scanlines" aria-hidden="true"></div>
 
+        <div class="dice-modal" id="diceModal" role="dialog" aria-modal="true" aria-label="A haunted die rolls to welcome you">
+            <div class="dice-modal-stage">
+                <div class="dice3d-wrap">
+                    <div class="dice3d" id="dice3d" role="img" aria-label="A die rolling">
+                        <div class="dice3d-face front"></div>
+                        <div class="dice3d-face back"></div>
+                        <div class="dice3d-face top"></div>
+                        <div class="dice3d-face bottom"></div>
+                        <div class="dice3d-face right"></div>
+                        <div class="dice3d-face left"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <main id="top">
             <section class="hero" id="dice">
                 <h1 class="hero-title reveal"><a href="https://www.s11o.me/">s11o.me</a></h1>
-
-                <div class="dice-stage reveal">
-                    <canvas
-                        id="diceCanvas"
-                        width="640"
-                        height="320"
-                        role="img"
-                        aria-label="A pixel-art haunted die. Press the button below to roll it."
-                    ></canvas>
-                    <button id="rollButton" class="roll-button" type="button"></button>
-                </div>
             </section>
 
             <section class="section" id="about">
