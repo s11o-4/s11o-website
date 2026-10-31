@@ -34,7 +34,7 @@ body {
     background: var(--bg);
     color: var(--ink);
     font-family: var(--font-body);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 300;
     line-height: 1.75;
     letter-spacing: 0.02em;
@@ -312,7 +312,7 @@ button:focus-visible {
 .roll-button {
     font-family: var(--font-body);
     font-weight: 400;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     color: #ffffff;
     background: transparent;
     border: 2px solid var(--blood);
@@ -372,7 +372,7 @@ button:focus-visible {
 .section-title {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-size: clamp(2.3rem, 5vw, 3.4rem);
     line-height: 1.15;
     display: flex;
     align-items: center;
@@ -396,51 +396,48 @@ button:focus-visible {
 }
 
 .section .lead {
-    font-size: 1.3rem;
+    font-size: 1.45rem;
     color: var(--ink);
 }
 
 /* ── about ──────────────────────────────────────────────────── */
 
-.about-grid {
-    display: grid;
-    grid-template-columns: minmax(240px, 320px) 1fr;
+.about-layout {
+    display: flex;
+    align-items: center;
     gap: 2.6rem;
-    align-items: start;
 }
 
-.about-portrait {
+.about-col {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.about-col p {
+    margin: 0 0 1.3rem;
+    color: #cfc6b4;
+}
+
+.about-art {
+    flex: none;
+    width: clamp(240px, 30vw, 380px);
     margin: 0;
     padding: 10px;
-    border: 1px solid var(--line);
+    border: 1px solid rgba(251, 12, 44, 0.45);
     border-radius: 14px;
     background: var(--panel);
+    box-shadow: 0 0 44px rgba(251, 12, 44, 0.16);
 }
 
-.about-portrait img {
+.about-art img {
     width: 100%;
     display: block;
-    border: 1px solid #1a1a20;
     border-radius: 8px;
-}
-
-.caption {
-    text-align: center;
-    padding-top: 0.7rem;
-    color: var(--dim);
-    font-size: 0.85rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-}
-
-.about-text p {
-    margin: 0 0 1.2rem;
-    color: #cfc6b4;
 }
 
 .about-facts {
     list-style: none;
-    margin: 0.6rem 0 1.8rem;
+    margin: 0;
     padding: 0;
 }
 
@@ -448,9 +445,9 @@ button:focus-visible {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.65rem 0;
+    padding: 0.75rem 0;
     border-bottom: 1px dashed rgba(147, 137, 122, 0.28);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
 .about-facts b {
@@ -458,7 +455,7 @@ button:focus-visible {
     font-weight: 400;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     white-space: nowrap;
 }
 
@@ -467,10 +464,49 @@ button:focus-visible {
     color: var(--ink);
 }
 
+.about-showcase {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.showcase-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+}
+
+.showcase-divider {
+    width: 1px;
+    height: 2.6rem;
+    background: rgba(251, 12, 44, 0.45);
+}
+
 .about-links {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 1.4rem;
+}
+
+.about-links .link-blood {
+    display: inline-flex;
+    align-items: center;
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.about-links .link-blood svg {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.about-links .link-blood:hover svg {
+    filter: drop-shadow(0 0 12px rgba(251, 12, 44, 0.75));
+    transform: translateY(-2px);
 }
 
 .link-blood {
@@ -478,7 +514,7 @@ button:focus-visible {
     text-decoration: none;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    font-size: 0.9rem;
+    font-size: 1rem;
     border-bottom: 1px solid rgba(251, 12, 44, 0.4);
     padding-bottom: 2px;
     transition: border-color 0.2s ease, text-shadow 0.2s ease;
@@ -490,30 +526,82 @@ button:focus-visible {
 }
 
 .stack-label {
-    margin: 1.8rem 0 0.7rem;
+    margin: 0 0 1.4rem;
     color: var(--blood);
     text-transform: uppercase;
     letter-spacing: 0.22em;
-    font-size: 0.85rem;
+    font-size: 1rem;
 }
 
 .stack-chips {
     list-style: none;
-    margin: 0 0 1.8rem;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.7rem;
 }
 
 .stack-chips li {
-    border: 1px solid rgba(251, 12, 44, 0.5);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 1px solid rgba(251, 12, 44, 0.55);
     border-radius: 999px;
-    padding: 0.28rem 0.95rem;
-    font-size: 0.88rem;
-    letter-spacing: 0.08em;
-    color: var(--ink);
+    color: var(--blood);
     background: var(--panel-deep);
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stack-chips li svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    display: block;
+}
+
+.stack-chips li:hover {
+    border-color: var(--blood);
+    background: rgba(251, 12, 44, 0.1);
+    box-shadow: 0 0 24px rgba(251, 12, 44, 0.3);
+    transform: translateY(-3px);
+}
+
+.stack-chips li::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    padding: 0.36rem 0.8rem;
+    background: var(--panel);
+    border: 1px solid rgba(251, 12, 44, 0.5);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.stack-chips li:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* ── cv timeline ────────────────────────────────────────────── */
@@ -548,7 +636,7 @@ button:focus-visible {
 
 .timeline-item .year {
     color: var(--blood);
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
 }
@@ -556,7 +644,7 @@ button:focus-visible {
 .timeline-item h3 {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.45rem;
+    font-size: 1.55rem;
     margin: 0.15rem 0 0.3rem;
     color: #ffffff;
 }
@@ -564,13 +652,33 @@ button:focus-visible {
 .timeline-item p {
     margin: 0;
     color: var(--dim);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
 .cv-note {
     margin-top: 1.4rem;
     color: var(--dim);
-    font-size: 1rem;
+    font-size: 1.1rem;
+}
+
+.cv-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.6rem;
+}
+
+.cv-actions .roll-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    letter-spacing: 0.18em;
+}
+
+.cv-actions .roll-button svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
 }
 
 .cv-bullets {
@@ -583,7 +691,7 @@ button:focus-visible {
     position: relative;
     padding: 0.15rem 0 0.15rem 1.15rem;
     color: var(--dim);
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
 .cv-bullets li::before {
@@ -657,7 +765,7 @@ button:focus-visible {
 .card h3 {
     font-family: var(--font-body);
     font-weight: 500;
-    font-size: 1.35rem;
+    font-size: 1.45rem;
     margin: 0 0 0.5rem;
     color: #ffffff;
 }
@@ -665,7 +773,7 @@ button:focus-visible {
 .card p {
     margin: 0 0 1.1rem;
     color: var(--dim);
-    font-size: 1.02rem;
+    font-size: 1.1rem;
 }
 
 .card-link {
@@ -673,7 +781,7 @@ button:focus-visible {
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    font-size: 0.82rem;
+    font-size: 0.9rem;
     transition: text-shadow 0.2s ease;
 }
 
@@ -681,55 +789,37 @@ button:focus-visible {
     text-shadow: 0 0 12px rgba(251, 12, 44, 0.65);
 }
 
-/* ── music ──────────────────────────────────────────────────── */
+/* ── roll the dice ──────────────────────────────────────────── */
 
-.music-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 1.4rem;
+.roll-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.8rem;
+    padding: 2.4rem 1rem 1rem;
 }
 
-.track {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 1.3rem;
+.roll-stage .dice3d {
+    cursor: pointer;
+    animation: spin-die 4s linear infinite;
+}
+
+@keyframes spin-die {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+.roll-result {
+    margin-top: 10px;
+    color: var(--ink);
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
+    min-height: 1.4em;
     text-align: center;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.track:hover {
-    transform: translateY(-4px);
-    border-color: rgba(251, 12, 44, 0.55);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
-}
-
-.track-art {
-    width: 84px;
-    height: 84px;
-    margin: 0 auto 1rem;
-    display: grid;
-    place-items: center;
-    font-size: 2.2rem;
-    color: var(--blood);
-    background: var(--panel-deep);
-    border: 1px solid rgba(251, 12, 44, 0.35);
-    border-radius: 50%;
-    box-shadow: inset 0 0 26px rgba(251, 12, 44, 0.08);
-}
-
-.track h3 {
-    font-family: var(--font-body);
-    font-weight: 500;
-    font-size: 1.3rem;
-    margin: 0 0 0.4rem;
-    color: #ffffff;
-}
-
-.track p {
-    margin: 0 0 1rem;
-    color: var(--dim);
-    font-size: 1rem;
+.roll-result:empty {
+    visibility: hidden;
 }
 
 /* ── contact ────────────────────────────────────────────────── */
@@ -756,6 +846,7 @@ button:focus-visible {
 .contact-banner p {
     color: var(--dim);
     margin: 0 0 1.8rem;
+    font-size: 1.1rem;
 }
 
 .contact-banner .roll-button {
@@ -765,7 +856,7 @@ button:focus-visible {
     font-weight: 400;
     letter-spacing: 0.18em;
     text-transform: none;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
 }
 
 .contact-photo {
@@ -793,8 +884,8 @@ button:focus-visible {
 }
 
 .contact-links svg {
-    width: 1.05em;
-    height: 1.05em;
+    width: 1.2em;
+    height: 1.2em;
     flex: none;
 }
 
@@ -812,7 +903,7 @@ button:focus-visible {
 }
 
 .site-footer .footnote {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: #6d6456;
@@ -834,8 +925,16 @@ button:focus-visible {
 /* ── responsive ─────────────────────────────────────────────── */
 
 @media (max-width: 720px) {
-    .about-grid {
-        grid-template-columns: 1fr;
+    .about-layout {
+        flex-direction: column;
+    }
+
+    .about-art {
+        width: min(340px, 86vw);
+    }
+
+    .showcase-divider {
+        display: none;
     }
 
     .hero {
