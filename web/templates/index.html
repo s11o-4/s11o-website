@@ -18,6 +18,16 @@
         <div class="grain" aria-hidden="true"></div>
         <div class="scanlines" aria-hidden="true"></div>
 
+        <div class="cursor-cat" id="cursorCat" aria-hidden="true">
+            <div class="cursor-cat-wrap">
+                <svg viewBox="0 0 16 12" role="presentation" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#14141a" d="M4 0h2v1H4z M10 0h2v1H10z M3 1h1v1H3z M6 1h1v1H6z M9 1h1v1H9z M12 1h1v1H12z M3 2h10v1H3z M2 3h12v1H2z M2 4h3v1H2z M7 4h2v1H7z M11 4h3v1H11z M2 5h12v1H2z M3 6h10v1H3z M3 7h10v1H3z M3 8h11v1H3z M3 9h9v1H3z M13 9h2v1H13z M4 10h12v1H4z M5 11h6v1H5z M13 11h2v1H13z"/>
+                    <path fill="#730102" d="M4 1h2v1H4z M10 1h2v1H10z"/>
+                    <path fill="#fb0c2c" d="M5 4h2v1H5z M9 4h2v1H9z"/>
+                </svg>
+            </div>
+        </div>
+
         <div class="dice-modal" id="diceModal" role="dialog" aria-modal="true" aria-label="A haunted die rolls to welcome you">
             <div class="dice-modal-stage">
                 <div class="dice3d-wrap">
@@ -35,14 +45,18 @@
 
         <main id="top">
             <section class="hero" id="dice">
-                <h1 class="hero-title reveal"><a href="https://www.s11o.me/">s11o.me</a></h1>
+                <h1 class="hero-title reveal"><a href="https://www.s11o.me/" id="heroWord">s11o.me</a></h1>
             </section>
 
             <section class="section" id="about">
                 <h2 class="section-title reveal"><span class="numeral">II.</span> about me</h2>
 
                 <div class="about-layout">
-                    <div class="about-col reveal">
+                    <figure class="about-art reveal">
+                        <img src="/static/img/comission2.webp" alt="Commissioned pixel-art portrait of Rubén Siloé Reyes Vallejo" loading="lazy" decoding="async" />
+                    </figure>
+
+                    <div class="about-col about-intro reveal">
                         <p class="lead">Fullstack Software Engineer — More than five years of experience and
                             two years building enterprise systems for the insurance sector.</p>
                         <p>
@@ -51,47 +65,44 @@
                             lead of Tecmilenio's BugBusters team). Right now I am expanding my backend
                             skills in Go.
                         </p>
-                        <ul class="about-facts" id="aboutFacts">
-                            <li><b>my real name is</b><span>Rubén Reyes Vallejo</span></li>
-                            <li><b>I haunt</b><span>Edo. Mex, Mexico</span></li>
-                            <li><b>my craft</b><span>Fullstack Software Engineer</span></li>
-                            <li><b>right now</b><span>expanding backend skills in Go</span></li>
-                            <li><b>I speak</b><span>Spanish (native) / English (working)</span></li>
-                        </ul>
                     </div>
+                </div>
 
-                    <figure class="about-art reveal">
-                        <img src="/static/img/comission2.webp" alt="Commissioned pixel-art portrait of Rubén Siloé Reyes Vallejo" loading="lazy" decoding="async" />
-                    </figure>
+                <ul class="about-facts reveal" id="aboutFacts">
+                    <li><b>my real name is</b><span>Rubén Reyes Vallejo</span></li>
+                    <li><b>I haunt</b><span>Edo. Mex, Mexico</span></li>
+                    <li><b>my craft</b><span>Fullstack Software Engineer</span></li>
+                    <li><b>right now</b><span>expanding backend skills in Go</span></li>
+                    <li><b>I speak</b><span>Spanish (native) / English (working)</span></li>
+                </ul>
 
-                    <div class="about-col about-tech-col reveal">
-                        <div class="tech-tower">
-                            <div class="tech-tower-track">
-                                <ul class="stack-chips">
-                                    <li class="chip" title="React"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-react"></use></svg><span class="sr-only">React</span></li>
-                                    <li class="chip" title="Angular"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-angular"></use></svg><span class="sr-only">Angular</span></li>
-                                    <li class="chip" title="TypeScript"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-typescript"></use></svg><span class="sr-only">TypeScript</span></li>
-                                    <li class="chip" title="Elixir"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-elixir"></use></svg><span class="sr-only">Elixir</span></li>
-                                    <li class="chip" title="Java"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-java"></use></svg><span class="sr-only">Java</span></li>
-                                    <li class="chip" title="Spring Boot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-spring-boot"></use></svg><span class="sr-only">Spring Boot</span></li>
-                                    <li class="chip" title="Docker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-docker"></use></svg><span class="sr-only">Docker</span></li>
-                                    <li class="chip" title="Kubernetes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-kubernetes"></use></svg><span class="sr-only">Kubernetes</span></li>
-                                    <li class="chip" title="Redis"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-redis"></use></svg><span class="sr-only">Redis</span></li>
-                                    <li class="chip" title="Go (in progress)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-go"></use></svg><span class="sr-only">Go (in progress)</span></li>
-                                </ul>
-                                <ul class="stack-chips" aria-hidden="true">
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-react"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-angular"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-typescript"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-elixir"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-java"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-spring-boot"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-docker"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-kubernetes"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-redis"></use></svg></li>
-                                    <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-go"></use></svg></li>
-                                </ul>
-                            </div>
+                <div class="about-carousel reveal">
+                    <div class="tech-ticker">
+                        <div class="tech-ticker-track">
+                            <ul class="stack-chips">
+                                <li class="chip" title="React"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-react"></use></svg><span class="sr-only">React</span></li>
+                                <li class="chip" title="Angular"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-angular"></use></svg><span class="sr-only">Angular</span></li>
+                                <li class="chip" title="TypeScript"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-typescript"></use></svg><span class="sr-only">TypeScript</span></li>
+                                <li class="chip" title="Elixir"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-elixir"></use></svg><span class="sr-only">Elixir</span></li>
+                                <li class="chip" title="Java"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-java"></use></svg><span class="sr-only">Java</span></li>
+                                <li class="chip" title="Spring Boot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-spring-boot"></use></svg><span class="sr-only">Spring Boot</span></li>
+                                <li class="chip" title="Docker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-docker"></use></svg><span class="sr-only">Docker</span></li>
+                                <li class="chip" title="Kubernetes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-kubernetes"></use></svg><span class="sr-only">Kubernetes</span></li>
+                                <li class="chip" title="Redis"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-redis"></use></svg><span class="sr-only">Redis</span></li>
+                                <li class="chip" title="Go (in progress)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-go"></use></svg><span class="sr-only">Go (in progress)</span></li>
+                            </ul>
+                            <ul class="stack-chips" aria-hidden="true">
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-react"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-angular"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-typescript"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-elixir"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-java"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-spring-boot"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-docker"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-kubernetes"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-redis"></use></svg></li>
+                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-go"></use></svg></li>
+                            </ul>
                         </div>
                     </div>
                 </div>
