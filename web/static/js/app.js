@@ -148,6 +148,30 @@
         if (el.hasAttribute('data-email-text')) el.textContent = EMAIL;
     });
 
+    /* ── haunted facts: one random fact appears at a time ───── */
+
+    const factList = document.getElementById('aboutFacts');
+    if (factList) {
+        const facts = [...factList.querySelectorAll('li')];
+        if (facts.length) {
+            let factIndex = Math.floor(Math.random() * facts.length);
+            facts[factIndex].classList.add('active');
+
+            function hauntNextFact() {
+                facts[factIndex].classList.remove('active');
+                let next;
+                do {
+                    next = Math.floor(Math.random() * facts.length);
+                } while (next === factIndex && facts.length > 1);
+                factIndex = next;
+                facts[factIndex].classList.add('active');
+                window.setTimeout(hauntNextFact, 2400 + Math.random() * 2600);
+            }
+
+            window.setTimeout(hauntNextFact, 2400 + Math.random() * 2600);
+        }
+    }
+
     /* ── reveal-on-scroll for sections ──────────────────────── */
 
     const revealObserver = new IntersectionObserver((entries) => {
