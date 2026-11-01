@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>s11o — portfolio</title>
+        <title>s11o</title>
         <meta property="og:title" content="s11o — portfolio" />
         <meta property="og:description" content="My portfolio!" />
         <meta property="og:type" content="website" />
@@ -57,6 +57,7 @@
                     </figure>
 
                     <div class="about-col about-intro reveal">
+                        <h3 class="about-brand">s11o.me</h3>
                         <p class="lead">Fullstack Software Engineer — More than five years of experience and
                             two years building enterprise systems for the insurance sector.</p>
                         <p>
@@ -65,16 +66,14 @@
                             lead of Tecmilenio's BugBusters team). Right now I am expanding my backend
                             skills in Go.
                         </p>
+                        <ul class="about-facts" id="aboutFacts">
+                            <li>My name is Rubén Siloé Reyes Vallejo</li>
+                            <li>I'm currenly living in Mexico</li>
+                            <li>Currently expanding backend skills in Go</li>
+                            <li>I speak Spanish natively and English fluently.</li>
+                        </ul>
                     </div>
                 </div>
-
-                <ul class="about-facts reveal" id="aboutFacts">
-                    <li><b>my real name is</b><span>Rubén Reyes Vallejo</span></li>
-                    <li><b>I haunt</b><span>Edo. Mex, Mexico</span></li>
-                    <li><b>my craft</b><span>Fullstack Software Engineer</span></li>
-                    <li><b>right now</b><span>expanding backend skills in Go</span></li>
-                    <li><b>I speak</b><span>Spanish (native) / English (working)</span></li>
-                </ul>
 
                 <div class="about-carousel reveal">
                     <div class="tech-ticker">
@@ -143,29 +142,45 @@
             <!-- ── IV. PROJECTS ──────────────────────────────────────── -->
             <section class="section" id="projects">
                 <h2 class="section-title reveal"><span class="numeral">IV.</span> my projects</h2>
-                <div class="project-grid">
-                    <article class="card reveal">
-                        <div class="thumb">
-                            <img src="/static/img/project-1.svg" alt="Pixel castle icon" loading="lazy" decoding="async" />
+                <div class="project-carousel reveal">
+                    <div class="project-track" id="projectTrack" tabindex="0" aria-label="Projects carousel, scroll sideways">
+                        <article class="card">
+                            <span class="card-index" aria-hidden="true">I.</span>
+                            <div class="thumb">
+                                <img src="/static/img/project-1.svg" alt="Pixel castle icon" loading="lazy" decoding="async" />
+                            </div>
+                            <h3>Personal Portfolio</h3>
+                            <p>Go &amp; TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.</p>
+                            <a class="card-link" href="https://www.s11o.me/" target="_blank" rel="noopener">www.s11o.me</a>
+                        </article>
+                        <article class="card">
+                            <span class="card-index" aria-hidden="true">II.</span>
+                            <div class="thumb">
+                                <img src="/static/img/project-2.svg" alt="Pixel moon icon" loading="lazy" decoding="async" />
+                            </div>
+                            <h3>Facial Expression Detection</h3>
+                            <p>TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.</p>
+                        </article>
+                        <article class="card">
+                            <span class="card-index" aria-hidden="true">III.</span>
+                            <div class="thumb">
+                                <img src="/static/img/project-4.svg" alt="Pixel skull icon" loading="lazy" decoding="async" />
+                            </div>
+                            <h3>Code Generation Microservice</h3>
+                            <p>Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.</p>
+                        </article>
+                    </div>
+                    <div class="project-carousel-bar">
+                        <p class="project-hint">drag or scroll sideways — more projects are being summoned</p>
+                        <div class="carousel-controls">
+                            <button class="carousel-arrow" id="projectsPrev" type="button" aria-label="Previous projects">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <button class="carousel-arrow" id="projectsNext" type="button" aria-label="Next projects">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
                         </div>
-                        <h3>Personal Portfolio</h3>
-                        <p>Go &amp; TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.</p>
-                        <a class="card-link" href="https://www.s11o.me/" target="_blank" rel="noopener">www.s11o.me</a>
-                    </article>
-                    <article class="card reveal">
-                        <div class="thumb">
-                            <img src="/static/img/project-2.svg" alt="Pixel moon icon" loading="lazy" decoding="async" />
-                        </div>
-                        <h3>Facial Expression Detection</h3>
-                        <p>TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.</p>
-                    </article>
-                    <article class="card reveal">
-                        <div class="thumb">
-                            <img src="/static/img/project-4.svg" alt="Pixel skull icon" loading="lazy" decoding="async" />
-                        </div>
-                        <h3>Code Generation Microservice</h3>
-                        <p>Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.</p>
-                    </article>
+                    </div>
                 </div>
             </section>
 
@@ -189,7 +204,6 @@
             <section class="section" id="contact">
                 <h2 class="section-title reveal"><span class="numeral">VI.</span> contact</h2>
                 <div class="contact-banner reveal">
-                    <a class="roll-button" href="#" data-email data-email-text aria-label="Send me an email">email</a>
                     <div class="contact-links">
                         <a class="link-blood" href="https://github.com/s11o-4" target="_blank" rel="noopener">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-github"></use></svg>
@@ -209,7 +223,7 @@
         </main>
 
         <footer class="site-footer">
-            <p class="footnote">&copy; <span id="year">2026</span> Rubén Reyes — s11o.me</p>
+            <p class="footnote">&copy; <span id="year">2026</span>s11o.me</p>
         </footer>
 
         <script src="/static/js/app.js"></script>

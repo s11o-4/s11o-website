@@ -181,8 +181,6 @@
     }
   }
 
-  /* ── hero words: the title haunts between greetings ─────── */
-
   const heroWord = document.getElementById("heroWord");
   if (heroWord) {
     const HERO_WORDS = [
@@ -191,17 +189,17 @@
       "Give me money",
       "just scroll, that's all you know and have to do.",
       "Ta-chán",
-      "Black and Bluee!",
+      "Black and Blue",
       "Life?",
       "Memento Mori",
       "Conversion, software version 7.0",
       "Computers!",
       "Lain",
-      "This site is bleeding!",
+      "This site is bleeding",
       "Why you keep reading this?",
       "You've still got hell",
       "Dichotomic",
-      "Life?",
+      "You are lost",
       "When We All Fall Asleep, Where Do We Go?",
     ];
     const heroTitle = heroWord.closest(".hero-title");
@@ -272,6 +270,49 @@
       requestAnimationFrame(catFollow);
     }
     requestAnimationFrame(catFollow);
+  }
+
+  /* ── projects carousel: arrow buttons + snap scrolling ────── */
+
+  const projectTrack = document.getElementById("projectTrack");
+  if (projectTrack) {
+    const prevBtn = document.getElementById("projectsPrev");
+    const nextBtn = document.getElementById("projectsNext");
+
+    const cardStep = () => {
+      const card = projectTrack.querySelector(".card");
+      if (!card) return 320;
+      const gap = parseFloat(getComputedStyle(projectTrack).gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const updateArrows = () => {
+      if (!prevBtn || !nextBtn) return;
+      const maxScroll = projectTrack.scrollWidth - projectTrack.clientWidth - 4;
+      prevBtn.disabled = projectTrack.scrollLeft <= 4;
+      nextBtn.disabled = projectTrack.scrollLeft >= maxScroll;
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () =>
+        projectTrack.scrollBy({
+          left: -cardStep(),
+          behavior: REDUCED_MOTION ? "auto" : "smooth",
+        }),
+      );
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () =>
+        projectTrack.scrollBy({
+          left: cardStep(),
+          behavior: REDUCED_MOTION ? "auto" : "smooth",
+        }),
+      );
+    }
+
+    projectTrack.addEventListener("scroll", updateArrows, { passive: true });
+    window.addEventListener("resize", updateArrows);
+    updateArrows();
   }
 
   /* ── reveal-on-scroll for sections ──────────────────────── */
