@@ -497,6 +497,7 @@
     const linkEl = document.getElementById("projectLink");
     const stackEl = document.getElementById("projectStack");
     const hintEl = document.getElementById("projectHint");
+    const eyeEl = document.getElementById("magicEye");
 
     let projectIdx = 0;
     let isFront = false;
@@ -564,6 +565,19 @@
       flipTimer = window.setTimeout(flipToFront, BACK_MS);
     }
 
+    // the first click hurts the watching eye: it flashes, then dies black
+    let eyeHurt = false;
+    const EYE_HURT_MS = 700;
+
+    function hurtEye() {
+      if (!eyeEl || eyeHurt) return;
+      eyeHurt = true;
+      eyeEl.classList.add("is-hurt");
+      window.setTimeout(() => {
+        eyeEl.classList.add("is-dead");
+      }, REDUCED_MOTION ? 0 : EYE_HURT_MS);
+    }
+
     // clicking (or pressing Enter/Space) forces the card to flip right now
     function flipNow() {
       if (flipLocked) return;
@@ -576,13 +590,41 @@
       else flipToFront();
     }
 
-    magicCard.addEventListener("click", flipNow);
+    magicCard.addEventListener("click", () => {
+      hurtEye();
+      flipNow();
+    });
     magicCard.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
+        hurtEye();
         flipNow();
       }
     });
+
+    // holographic sheen: follows the cursor whenever it roams the card
+    const magicScene = magicCard.closest(".magic-scene");
+    if (
+      magicScene &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      magicScene.addEventListener(
+        "mousemove",
+        (event) => {
+          const rect = magicCard.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 100;
+          const y = ((event.clientY - rect.top) / rect.height) * 100;
+          magicCard.classList.add("is-tracking");
+          magicCard.style.setProperty("--holo-x", `${x.toFixed(2)}%`);
+          magicCard.style.setProperty("--holo-y", `${y.toFixed(2)}%`);
+        },
+        { passive: true },
+      );
+
+      magicScene.addEventListener("mouseleave", () => {
+        magicCard.classList.remove("is-tracking");
+      });
+    }
 
     renderProject();
     setFace(false);

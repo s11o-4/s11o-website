@@ -531,30 +531,6 @@ main,
     font-style: italic;
 }
 
-.roll-button {
-    font-family: var(--font-body);
-    font-weight: 400;
-    font-size: 1.15rem;
-    color: #ffffff;
-    background: transparent;
-    border: 2px solid var(--blood);
-    border-radius: 999px;
-    padding: 0.75rem 2.6rem;
-    text-transform: uppercase;
-    letter-spacing: 0.3em;
-    cursor: pointer;
-    transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.1s ease;
-}
-
-.roll-button:hover {
-    background: var(--blood);
-    box-shadow: 0 0 28px rgba(251, 12, 44, 0.55);
-}
-
-.roll-button:active {
-    transform: translateY(2px);
-}
-
 .scroll-cue {
     position: absolute;
     bottom: 1.6rem;
@@ -927,18 +903,28 @@ main,
     margin-top: 2.6rem;
 }
 
-.cv-actions .roll-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
+/* the download charm: same winged, floating look as the contact icons */
+.cv-download {
+    flex-direction: column;
+    gap: 0.7rem;
     text-decoration: none;
-    letter-spacing: 0.18em;
 }
 
-.cv-actions .roll-button svg {
-    width: 1.1em;
-    height: 1.1em;
-    flex: none;
+.cv-download .contact-icon {
+    animation-delay: -0.7s;
+    animation-duration: 3.1s;
+}
+
+.cv-download-label {
+    font-size: 1rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    transition: color 0.12s ease, text-shadow 0.12s ease;
+}
+
+.cv-download:hover .cv-download-label {
+    color: var(--blood);
+    text-shadow: 0 0 12px rgba(251, 12, 44, 0.8);
 }
 
 .cv-bullets {
@@ -997,6 +983,8 @@ main,
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;  /* taller than before */
+    --holo-x: 50%;
+    --holo-y: 50%;
     border-radius: 0;     /* sharp, haunted corners */
     cursor: pointer;
     transform-style: preserve-3d;
@@ -1070,6 +1058,76 @@ main,
     right: -1px;
     border-bottom-width: 3px;
     border-right-width: 3px;
+}
+
+/* ── holographic foil: rainbow coating + a sheen that follows the
+      cursor (and drifts on its own whenever the cursor is away) ── */
+
+.magic-holo {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+    opacity: 0.55;
+    background:
+        repeating-linear-gradient(
+            115deg,
+            rgba(255, 255, 255, 0.14) 0px,
+            rgba(255, 255, 255, 0.14) 1px,
+            rgba(255, 255, 255, 0) 1px,
+            rgba(255, 255, 255, 0) 4px
+        ),
+        conic-gradient(
+            from 0deg at 50% 50%,
+            #ff5f6d 0deg,
+            #ffc371 45deg,
+            #fff176 90deg,
+            #a8ff78 140deg,
+            #78ffd6 190deg,
+            #5f9fff 240deg,
+            #c471ed 290deg,
+            #ff6ec7 330deg,
+            #ff5f6d 360deg
+        );
+    animation: holo-hue 14s linear infinite;
+}
+
+.magic-holo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        65% 60% at 50% 50%,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(255, 255, 255, 0.32) 30%,
+        rgba(255, 255, 255, 0) 62%
+    );
+    background-size: 230% 230%;
+    background-position: var(--holo-x) var(--holo-y);
+    animation: holo-sheen 7.5s ease-in-out infinite;
+}
+
+/* once the visitor's cursor is over the card, the sheen obeys it */
+.magic-card.is-tracking .magic-holo::before {
+    animation: none;
+    transition: background-position 0.22s ease-out;
+}
+
+/* the void side keeps a fainter coating so the eye still reads */
+.magic-face--back .magic-holo {
+    opacity: 0.3;
+}
+
+@keyframes holo-hue {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+}
+
+@keyframes holo-sheen {
+    0%, 100% { background-position: 8% 16%; }
+    50% { background-position: 92% 84%; }
 }
 
 /* ── the back: a void with a watching eye ───────────────────── */
@@ -1158,6 +1216,116 @@ main,
 @keyframes magic-eye-breathe {
     0%, 100% { filter: drop-shadow(0 0 16px rgba(251, 12, 44, 0.5)); }
     50% { filter: drop-shadow(0 0 30px rgba(251, 12, 44, 0.85)); }
+}
+
+/* the first click hurts the watching eye: it flashes bright red,
+   then everything inside dies to black — and stays that way */
+.magic-eye.is-hurt {
+    animation: eye-hurt 0.7s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+.magic-eye.is-hurt .magic-eye-lid {
+    animation: eye-lid-die 0.7s ease forwards;
+}
+
+.magic-eye.is-hurt .magic-iris {
+    animation: eye-iris-die 0.7s ease forwards;
+}
+
+.magic-eye.is-hurt .magic-glint {
+    animation: eye-glint-die 0.7s ease forwards;
+}
+
+.magic-eye.is-hurt .magic-rune-ring {
+    animation: eye-ring-die 0.7s ease forwards;
+}
+
+.magic-eye.is-hurt .magic-rune-marks {
+    animation: none;
+}
+
+.magic-eye.is-hurt .magic-rune-marks rect {
+    animation: eye-mark-die 0.7s ease forwards;
+}
+
+.magic-eye.is-hurt .magic-iris-pulse {
+    animation: none;
+}
+
+@keyframes eye-hurt {
+    0% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(251, 12, 44, 0.5)); }
+    18% { transform: scale(1.14); filter: drop-shadow(0 0 32px rgba(251, 12, 44, 0.95)) brightness(2.6); }
+    42% { transform: scale(0.95); filter: drop-shadow(0 0 10px rgba(251, 12, 44, 0.45)) brightness(1); }
+    100% { transform: scale(1); filter: none; }
+}
+
+@keyframes eye-lid-die {
+    0% { fill: #0c0205; stroke: #fb0c2c; }
+    25% { fill: #160409; stroke: #ff5f74; }
+    100% { fill: #000000; stroke: rgba(251, 12, 44, 0.45); }
+}
+
+@keyframes eye-iris-die {
+    0% { fill: #fb0c2c; filter: drop-shadow(0 0 5px rgba(251, 12, 44, 0.9)); }
+    30% { fill: #ff5f74; filter: drop-shadow(0 0 12px rgba(251, 12, 44, 1)); }
+    100% { fill: #000000; filter: none; }
+}
+
+@keyframes eye-glint-die {
+    0% { fill: #ffe9ec; opacity: 0.85; }
+    100% { fill: #000000; opacity: 0; }
+}
+
+@keyframes eye-ring-die {
+    0% { stroke: rgba(251, 12, 44, 0.38); }
+    100% { stroke: rgba(251, 12, 44, 0.16); }
+}
+
+@keyframes eye-mark-die {
+    0% { stroke: rgba(251, 12, 44, 0.75); }
+    100% { stroke: rgba(251, 12, 44, 0.28); }
+}
+
+/* the final dead state (applied instantly for reduced motion) */
+.magic-eye.is-dead {
+    animation: none;
+    filter: none;
+}
+
+.magic-eye.is-dead .magic-eye-lid {
+    fill: #000000;
+    stroke: rgba(251, 12, 44, 0.45);
+    animation: none;
+}
+
+.magic-eye.is-dead .magic-iris {
+    fill: #000000;
+    filter: none;
+    animation: none;
+}
+
+.magic-eye.is-dead .magic-glint {
+    fill: #000000;
+    opacity: 0;
+    animation: none;
+}
+
+.magic-eye.is-dead .magic-rune-ring {
+    stroke: rgba(251, 12, 44, 0.16);
+    animation: none;
+}
+
+.magic-eye.is-dead .magic-rune-marks {
+    animation: none;
+}
+
+.magic-eye.is-dead .magic-rune-marks rect {
+    stroke: rgba(251, 12, 44, 0.28);
+    animation: none;
+}
+
+.magic-eye.is-dead .magic-iris-pulse {
+    animation: none;
 }
 
 .magic-rune-ring {
@@ -1510,7 +1678,8 @@ main,
     gap: 4rem;
 }
 
-.contact-links .link-blood {
+.contact-links .link-blood,
+.cv-download {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1522,7 +1691,8 @@ main,
                 box-shadow 0.12s ease, transform 0.12s ease;
 }
 
-.contact-links .link-blood:hover {
+.contact-links .link-blood:hover,
+.cv-download:hover {
     background: rgba(251, 12, 44, 0.14);
     color: var(--blood);
     box-shadow: 0 0 34px rgba(251, 12, 44, 0.55), inset 0 0 18px rgba(251, 12, 44, 0.18);
@@ -1600,18 +1770,21 @@ main,
 }
 
 /* hover: the whole charm freezes mid-flight and bleeds */
-.contact-links .link-blood:hover .contact-icon {
+.contact-links .link-blood:hover .contact-icon,
+.cv-download:hover .contact-icon {
     animation-play-state: paused;
 }
 
-.contact-links .link-blood:hover .contact-wing {
+.contact-links .link-blood:hover .contact-wing,
+.cv-download:hover .contact-wing {
     animation-play-state: paused;
     fill: var(--blood);
     stroke: #ff5f74;
     filter: drop-shadow(0 0 12px rgba(251, 12, 44, 0.95));
 }
 
-.contact-links .link-blood:hover .contact-icon > svg:not(.contact-wing) {
+.contact-links .link-blood:hover .contact-icon > svg:not(.contact-wing),
+.cv-download:hover .contact-icon > svg:not(.contact-wing) {
     color: var(--blood);
     filter: drop-shadow(0 0 16px rgba(251, 12, 44, 0.9));
     transform: translateY(-2px);
@@ -1797,6 +1970,8 @@ main,
     .contact-icon,
     .contact-wing,
     .magic-eye,
+    .magic-holo,
+    .magic-holo::before,
     .magic-rune-ring,
     .magic-rune-marks,
     .magic-iris-pulse,
@@ -1809,6 +1984,10 @@ main,
 
     .magic-card {
         transition: none;
+    }
+
+    .magic-eye.is-hurt {
+        animation: none;
     }
 
     .magic-scene:hover {

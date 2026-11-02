@@ -135,9 +135,13 @@
                     </li>
                 </ol>
                 <div class="cv-actions reveal">
-                    <a class="roll-button" href="/static/cv.pdf" download>
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-download"></use></svg>
-                        download
+                    <a class="cv-download" href="/static/cv.pdf" download>
+                        <span class="contact-icon">
+                            <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-download"></use></svg>
+                            <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                        </span>
+                        <span class="cv-download-label">download</span>
                     </a>
                 </div>
             </section>
@@ -151,13 +155,14 @@
                              aria-label="Haunted project card. It flips on its own; press Enter or click to flip it now.">
                             <div class="magic-face magic-face--back">
                                 <span class="magic-frame" aria-hidden="true"></span>
+                                <span class="magic-holo" aria-hidden="true"></span>
                                 <span class="magic-halo magic-halo--outer" aria-hidden="true"></span>
                                 <span class="magic-halo magic-halo--inner" aria-hidden="true"></span>
                                 <span class="magic-sigil magic-sigil--tl" aria-hidden="true">☾</span>
                                 <span class="magic-sigil magic-sigil--tr" aria-hidden="true">☽</span>
                                 <span class="magic-sigil magic-sigil--bl" aria-hidden="true">✦</span>
                                 <span class="magic-sigil magic-sigil--br" aria-hidden="true">✧</span>
-                                <div class="magic-eye" aria-hidden="true">
+                                <div class="magic-eye" id="magicEye" aria-hidden="true">
                                     <svg viewBox="0 0 120 120">
                                         <circle class="magic-rune-ring" cx="60" cy="60" r="52"/>
                                         <circle class="magic-rune-ring magic-rune-ring--inner" cx="60" cy="60" r="42"/>
