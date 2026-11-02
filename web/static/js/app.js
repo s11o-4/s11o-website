@@ -299,9 +299,10 @@
 
   const eyesLayer = document.getElementById("eyesLayer");
   if (eyesLayer) {
+    const AREA = window.innerWidth * window.innerHeight;
     const EYE_COUNT = REDUCED_MOTION
-      ? Math.min(3, Math.max(2, Math.floor((window.innerWidth * window.innerHeight) / 220000)))
-      : Math.min(9, Math.max(4, Math.floor((window.innerWidth * window.innerHeight) / 150000)));
+      ? Math.min(3, Math.max(2, Math.floor(AREA / 220000)))
+      : Math.min(9, Math.max(4, Math.floor(AREA / 150000)));
     const eyeSvg = `
       <svg viewBox="0 0 20 12" aria-hidden="true">
         <path d="M1.5 6 Q10 -3.5 18.5 6 Q10 15.5 1.5 6 Z" fill="#0c0205" stroke="rgba(251,12,44,.6)" stroke-width="1"/>
@@ -314,26 +315,35 @@
     const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
     // banishes an eye instantly, whatever the cause (hover, click, or death)
-    function banishEye(eye) {
-      if (!eye || eye.dead) return;
-      eye.dead = true;
-      window.clearTimeout(eye.blinkTimer);
-      window.clearTimeout(eye.killTimer);
-      eye.el.remove();
-      const idx = eyes.indexOf(eye);
-      if (idx !== -1) eyes.splice(idx, 1);
+    function banish(sprite) {
+      if (!sprite || sprite.dead) return;
+      sprite.dead = true;
+      window.clearTimeout(sprite.blinkTimer);
+      window.clearTimeout(sprite.killTimer);
+      sprite.el.remove();
+      const idx = sprite.list.indexOf(sprite);
+      if (idx !== -1) sprite.list.splice(idx, 1);
     }
 
     // the page content floats above the eyes layer, so real pointer events
-    // never reach the eyes — hit-test them manually instead
-    function eyeAtPoint(x, y) {
-      for (const eye of eyes) {
-        const rect = eye.el.getBoundingClientRect();
+    // never reach the sprites — hit-test them manually instead
+    function spriteAtPoint(x, y) {
+      for (const sprite of eyes) {
+        const rect = sprite.el.getBoundingClientRect();
         if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
-          return eye;
+          return sprite;
         }
       }
       return null;
+    }
+
+    // keep each eye fully on screen (with a small margin) so it never
+    // gets sliced by the viewport edges
+    function positionSprite(el, size, heightRatio) {
+      const marginW = ((size + 8) / window.innerWidth) * 100;
+      const marginH = ((size * heightRatio + 8) / window.innerHeight) * 100;
+      el.style.left = `${marginW + Math.random() * Math.max(0, 100 - 2 * marginW)}%`;
+      el.style.top = `${marginH + Math.random() * Math.max(0, 100 - 2 * marginH)}%`;
     }
 
     function scheduleBlink(eye) {
@@ -345,23 +355,33 @@
       }, 1800 + Math.random() * 3200);
     }
 
+    // every eye eventually fades forever… and another one opens
+    function scheduleDeath(sprite) {
+      if (REDUCED_MOTION) return;
+      sprite.killTimer = window.setTimeout(() => {
+        if (sprite.dead) return;
+        sprite.dead = true;
+        window.clearTimeout(sprite.blinkTimer);
+        sprite.el.classList.remove("in");
+        window.setTimeout(() => {
+          sprite.el.remove();
+          const idx = sprite.list.indexOf(sprite);
+          if (idx !== -1) sprite.list.splice(idx, 1);
+        }, 900);
+      }, 6000 + Math.random() * 7000);
+    }
+
     function spawnEye() {
       const el = document.createElement("div");
       el.className = "bg-eye";
       el.innerHTML = eyeSvg;
       const size = 40 + Math.random() * 40;
       el.style.setProperty("--eye-size", `${size.toFixed(1)}px`);
-
-      // keep the whole eye on screen (with a small margin) so it never
-      // gets sliced by the viewport edges and looks asymmetric
-      const marginW = ((size + 8) / window.innerWidth) * 100;
-      const marginH = ((size * 0.6 + 8) / window.innerHeight) * 100;
-      el.style.left = `${marginW + Math.random() * Math.max(0, 100 - 2 * marginW)}%`;
-      el.style.top = `${marginH + Math.random() * Math.max(0, 100 - 2 * marginH)}%`;
+      positionSprite(el, size, 0.6);
       el.style.setProperty("--eye-opacity", (0.35 + Math.random() * 0.4).toFixed(2));
       eyesLayer.appendChild(el);
 
-      const eye = { el, size, blinkTimer: 0, killTimer: 0, dead: false };
+      const eye = { el, size, list: eyes, blinkTimer: 0, killTimer: 0, dead: false };
       eyes.push(eye);
 
       // fade the eye into existence
@@ -369,24 +389,11 @@
 
       // direct listeners as a safety net; the pointer tracking below is what
       // actually catches the visitor's hover/clicks
-      el.addEventListener("mouseenter", () => banishEye(eye));
-      el.addEventListener("click", () => banishEye(eye));
+      el.addEventListener("mouseenter", () => banish(eye));
+      el.addEventListener("click", () => banish(eye));
 
-      if (!REDUCED_MOTION) {
-        scheduleBlink(eye);
-        // every eye eventually closes forever… and another one opens
-        eye.killTimer = window.setTimeout(() => {
-          if (eye.dead) return;
-          eye.dead = true;
-          window.clearTimeout(eye.blinkTimer);
-          el.classList.remove("in");
-          window.setTimeout(() => {
-            el.remove();
-            const idx = eyes.indexOf(eye);
-            if (idx !== -1) eyes.splice(idx, 1);
-          }, 900);
-        }, 6000 + Math.random() * 7000);
-      }
+      scheduleBlink(eye);
+      scheduleDeath(eye);
       return eye;
     }
 
@@ -406,14 +413,14 @@
       (event) => {
         pointer.x = event.clientX;
         pointer.y = event.clientY;
-        banishEye(eyeAtPoint(pointer.x, pointer.y));
+        banish(spriteAtPoint(pointer.x, pointer.y));
       },
       { passive: true },
     );
     document.addEventListener(
       "click",
       (event) => {
-        banishEye(eyeAtPoint(event.clientX, event.clientY));
+        banish(spriteAtPoint(event.clientX, event.clientY));
       },
       true,
     );
@@ -454,6 +461,7 @@
         desc: "Go & TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.",
         link: "https://www.s11o.me/",
         linkText: "www.s11o.me",
+        stack: ["Go", "TypeScript", "HTML/CSS"],
       },
       {
         index: "II.",
@@ -463,6 +471,7 @@
         desc: "TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.",
         link: null,
         linkText: "",
+        stack: ["TypeScript", "Node.js", "face-api.js"],
       },
       {
         index: "III.",
@@ -472,6 +481,7 @@
         desc: "Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.",
         link: null,
         linkText: "",
+        stack: ["Go", "Elixir", "Angular"],
       },
     ];
 
@@ -485,6 +495,7 @@
     const titleEl = document.getElementById("projectTitle");
     const descEl = document.getElementById("projectDesc");
     const linkEl = document.getElementById("projectLink");
+    const stackEl = document.getElementById("projectStack");
     const hintEl = document.getElementById("projectHint");
 
     let projectIdx = 0;
@@ -500,6 +511,13 @@
       thumbEl.alt = project.alt;
       titleEl.textContent = project.title;
       descEl.textContent = project.desc;
+      stackEl.replaceChildren(
+        ...(project.stack ?? []).map((tag) => {
+          const li = document.createElement("li");
+          li.textContent = tag;
+          return li;
+        }),
+      );
       if (project.link) {
         linkEl.href = project.link;
         linkEl.textContent = project.linkText;

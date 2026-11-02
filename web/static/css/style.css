@@ -985,22 +985,28 @@ main,
 
 .magic-scene {
     width: min(560px, 100%);
-    perspective: 1500px;
-    transition: transform 0.25s ease;
+    perspective: 1100px;
+    transition: transform 0.3s ease;
 }
 
 .magic-scene:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px) rotateX(3deg) rotateY(2deg);
 }
 
 .magic-card {
     position: relative;
     width: 100%;
-    aspect-ratio: 10 / 11;
-    border-radius: 20px;
+    aspect-ratio: 4 / 5;  /* taller than before */
+    border-radius: 0;     /* sharp, haunted corners */
     cursor: pointer;
     transform-style: preserve-3d;
     transition: transform 0.5s cubic-bezier(0.4, 0.1, 0.25, 1);
+    /* 3D thickness: dark slabs stacked beneath the card, rotating with it */
+    box-shadow:
+        0 10px 0 -2px #1a0308,
+        0 20px 0 -4px #050102,
+        0 34px 60px rgba(0, 0, 0, 0.55),
+        0 0 44px rgba(251, 12, 44, 0.12);
 }
 
 .magic-card.is-front {
@@ -1022,7 +1028,54 @@ main,
     -webkit-backface-visibility: hidden;
 }
 
-/* ── the back: a void with a watching eye and a hungry mouth ── */
+/* designed inner margin: a thin haunted frame inset inside every face */
+.magic-frame {
+    position: absolute;
+    inset: 0.9rem;
+    z-index: 3;
+    border: 1px solid rgba(251, 12, 44, 0.38);
+    outline: 1px solid rgba(251, 12, 44, 0.16);
+    outline-offset: 5px;
+    pointer-events: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    /* blood rivets on the midpoint of every edge */
+    background-image:
+        radial-gradient(circle at 50% 0%, #fb0c2c 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 50% 100%, #fb0c2c 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 0% 50%, #fb0c2c 0 2.5px, transparent 3.5px),
+        radial-gradient(circle at 100% 50%, #fb0c2c 0 2.5px, transparent 3.5px);
+}
+
+.magic-scene:hover .magic-frame {
+    border-color: rgba(251, 12, 44, 0.8);
+    box-shadow: inset 0 0 22px rgba(251, 12, 44, 0.12);
+}
+
+/* heavy corner ticks that lock the frame in place */
+.magic-frame::before,
+.magic-frame::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 0 solid var(--blood);
+}
+
+.magic-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: 3px;
+    border-left-width: 3px;
+}
+
+.magic-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 3px;
+    border-right-width: 3px;
+}
+
+/* ── the back: a void with a watching eye ───────────────────── */
 
 .magic-face--back {
     background: radial-gradient(
@@ -1036,7 +1089,7 @@ main,
     align-items: center;
     justify-content: center;
     gap: 1.1rem;
-    padding: 2.2rem 2.4rem 2.4rem;
+    padding: 2.6rem 2.6rem 2.8rem;
     box-shadow: 0 0 54px rgba(251, 12, 44, 0.16);
 }
 
@@ -1092,8 +1145,8 @@ main,
 .magic-eye {
     position: relative;
     z-index: 1;
-    width: 48%;
-    max-width: 240px;
+    width: 60%;
+    max-width: 300px;
     aspect-ratio: 1;
     animation: magic-eye-breathe 3.4s ease-in-out infinite;
 }
@@ -1183,128 +1236,73 @@ main,
     text-transform: uppercase;
 }
 
-/* the mouth at the bottom: two tongues licking the void */
-.magic-mouth {
-    position: relative;
-    z-index: 1;
-    width: 52%;
-    max-width: 260px;
-    filter: drop-shadow(0 0 12px rgba(251, 12, 44, 0.45));
-    transform-origin: 50% 30%;
-    animation: magic-mouth-breathe 3.4s ease-in-out infinite;
+.magic-back-caption span {
+    color: rgba(251, 12, 44, 0.85);
+    margin: 0 0.5rem;
+    text-shadow: 0 0 9px rgba(251, 12, 44, 0.7);
 }
 
-.magic-mouth svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    overflow: visible;
+/* slow ward-circles turning behind the eye */
+.magic-halo {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 0;
+    width: 82%;
+    aspect-ratio: 1;
+    border: 1px dashed rgba(251, 12, 44, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: magic-ring-spin 44s linear infinite;
 }
 
-@keyframes magic-mouth-breathe {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scaleY(1.12) scaleX(0.96); }
+.magic-halo--inner {
+    width: 68%;
+    border-style: dotted;
+    border-color: rgba(239, 108, 113, 0.26);
+    animation-direction: reverse;
+    animation-duration: 60s;
 }
 
-.mouth-cavity {
-    fill: #0a0204;
-    stroke: #fb0c2c;
-    stroke-width: 2;
+/* corner sigils that keep the card warded */
+.magic-sigil {
+    position: absolute;
+    z-index: 2;
+    color: rgba(251, 12, 44, 0.72);
+    font-size: 1.05rem;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(251, 12, 44, 0.6);
+    pointer-events: none;
+    animation: sigil-pulse 3.6s ease-in-out infinite;
 }
 
-.mouth-teeth {
-    fill: #e8ddd0;
-    stroke: rgba(115, 1, 2, 0.8);
-    stroke-width: 0.8;
-}
+.magic-sigil--tl { top: 2.2rem; left: 2.6rem; }
+.magic-sigil--tr { top: 2.2rem; right: 2.6rem; animation-delay: -1.2s; }
+.magic-sigil--bl { bottom: 2.2rem; left: 2.6rem; animation-delay: -2.4s; }
+.magic-sigil--br { bottom: 2.2rem; right: 2.6rem; animation-delay: -0.8s; }
 
-.mouth-tongue {
-    fill: #8f0018;
-    stroke: #fb0c2c;
-    stroke-width: 1.4;
-    transform-box: fill-box;
-    transform-origin: 50% 10%;
-    animation: tongue-wiggle 2.6s ease-in-out infinite;
-}
-
-.mouth-tongue--right {
-    animation-delay: -1.3s;
-    animation-duration: 3.1s;
-}
-
-.mouth-tongue-line {
-    fill: none;
-    stroke: rgba(251, 12, 44, 0.75);
-    stroke-width: 1.2;
-    stroke-linecap: round;
-}
-
-@keyframes tongue-wiggle {
-    0%, 100% { transform: rotate(3deg); }
-    25% { transform: rotate(-4deg); }
-    50% { transform: rotate(4deg); }
-    75% { transform: rotate(-3deg); }
-}
-
-.mouth-drool {
-    fill: #fb0c2c;
-    transform-box: fill-box;
-    animation: drool-fall 2.4s ease-in infinite;
-}
-
-.mouth-drool--b {
-    animation-delay: -1.2s;
-    animation-duration: 2.9s;
-}
-
-@keyframes drool-fall {
-    0% { transform: translateY(0); opacity: 0; }
-    20% { opacity: 1; }
-    100% { transform: translateY(16px); opacity: 0; }
+@keyframes sigil-pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
 }
 
 /* ── the front: one project at a time ───────────────────────── */
 
 .magic-face--front {
     transform: rotateY(180deg);
-    background: var(--panel);
-    padding: 2.1rem 2.1rem 2.7rem;
+    background:
+        linear-gradient(160deg, rgba(251, 12, 44, 0.07), transparent 42%),
+        radial-gradient(circle at 50% 0%, #170407 0%, var(--panel) 58%);
+    padding: 2.6rem 2.6rem 3rem;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 0 44px rgba(251, 12, 44, 0.14);
+    box-shadow:
+        inset 0 0 60px rgba(0, 0, 0, 0.55),
+        inset 0 0 8px rgba(251, 12, 44, 0.1),
+        0 0 44px rgba(251, 12, 44, 0.14);
 }
 
-/* targeting brackets on the corners of the card */
-.magic-face--front::before,
-.magic-face--front::after {
-    content: "";
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border: 2px solid rgba(251, 12, 44, 0.55);
-    z-index: 2;
-    pointer-events: none;
-    transition: border-color 0.25s ease;
-}
-
-.magic-face--front::before {
-    top: 12px;
-    left: 12px;
-    border-right: 0;
-    border-bottom: 0;
-}
-
-.magic-face--front::after {
-    bottom: 12px;
-    right: 12px;
-    border-left: 0;
-    border-top: 0;
-}
-
-.magic-scene:hover .magic-face--front::before,
-.magic-scene:hover .magic-face--front::after {
-    border-color: var(--blood);
-}
+/* targeting brackets live on the inner frame now */
 
 /* ghost numeral that numbers each project */
 .magic-face--front .card-index {
@@ -1313,10 +1311,16 @@ main,
     right: 1.8rem;
     z-index: 2;
     font-family: var(--font-display);
-    font-size: 1.35rem;
-    letter-spacing: 0.08em;
-    color: rgba(251, 12, 44, 0.85);
+    font-size: 1.25rem;
+    letter-spacing: 0.12em;
+    color: rgba(251, 12, 44, 0.9);
     text-shadow: 0 0 12px rgba(251, 12, 44, 0.45);
+    border: 1px solid rgba(251, 12, 44, 0.5);
+    background: rgba(251, 12, 44, 0.08);
+    padding: 0.28rem 0.7rem;
+    box-shadow:
+        inset 0 0 12px rgba(251, 12, 44, 0.12),
+        0 0 12px rgba(251, 12, 44, 0.22);
     pointer-events: none;
 }
 
@@ -1331,6 +1335,20 @@ main,
     overflow: hidden;
     position: relative;
     flex: none;
+    box-shadow:
+        inset 0 0 26px rgba(0, 0, 0, 0.7),
+        0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* vignette that sinks the artwork into the card */
+.thumb-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow:
+        inset 0 0 34px rgba(0, 0, 0, 0.8),
+        inset 0 0 6px rgba(251, 12, 44, 0.22);
 }
 
 .magic-face--front .thumb::before,
@@ -1369,8 +1387,27 @@ main,
     font-family: var(--font-body);
     font-weight: 500;
     font-size: 1.6rem;
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.6rem;
     color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+/* diamond bullet + trailing rule that turn the title into a plaque line */
+.magic-face--front h3::before {
+    content: "◆";
+    flex: none;
+    color: var(--blood);
+    font-size: 0.5em;
+    text-shadow: 0 0 10px rgba(251, 12, 44, 0.8);
+}
+
+.magic-face--front h3::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(251, 12, 44, 0.5), rgba(251, 12, 44, 0));
 }
 
 .magic-face--front p {
@@ -1378,6 +1415,26 @@ main,
     color: var(--dim);
     font-size: 1.05rem;
     flex: 1;
+}
+
+/* small summoning tags for the project's stack */
+.project-stack {
+    list-style: none;
+    margin: 0 0 1.2rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.project-stack li {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid rgba(251, 12, 44, 0.35);
+    background: rgba(251, 12, 44, 0.07);
+    padding: 0.18rem 0.65rem;
 }
 
 .magic-face--front .card-link {
@@ -1388,6 +1445,11 @@ main,
     letter-spacing: 0.18em;
     font-size: 0.9rem;
     transition: text-shadow 0.2s ease;
+}
+
+.magic-face--front .card-link::before {
+    content: "✦ ";
+    color: var(--rose);
 }
 
 .magic-face--front .card-link:hover {
@@ -1512,16 +1574,16 @@ main,
 }
 
 .contact-wing--left {
-    top: -0.1rem;
+    top: calc(50% - 0.925rem);
     right: calc(100% - 0.55rem);
-    transform-origin: 96% 12%;
+    transform-origin: 96% 50%;
     animation: wing-flap-left 0.52s ease-in-out infinite;
 }
 
 .contact-wing--right {
-    top: -0.1rem;
+    top: calc(50% - 0.925rem);
     left: calc(100% - 0.55rem);
-    transform-origin: 4% 12%;
+    transform-origin: 4% 50%;
     animation: wing-flap-right 0.52s ease-in-out infinite;
 }
 
@@ -1638,15 +1700,19 @@ main,
 
     .magic-card {
         aspect-ratio: auto;
-        height: 34rem;
+        height: 36rem;
+    }
+
+    .magic-frame {
+        inset: 0.6rem;
     }
 
     .magic-face--front {
-        padding: 1.6rem 1.5rem 2.3rem;
+        padding: 2rem 1.8rem 2.5rem;
     }
 
     .magic-face--back {
-        padding: 1.8rem 1.5rem 2rem;
+        padding: 2rem 1.8rem 2.2rem;
         gap: 0.9rem;
     }
 
@@ -1737,9 +1803,8 @@ main,
     .magic-rune-ring,
     .magic-rune-marks,
     .magic-iris-pulse,
-    .magic-mouth,
-    .mouth-tongue,
-    .mouth-drool,
+    .magic-halo,
+    .magic-sigil,
     .magic-face--back::before,
     .magic-face--back::after {
         animation: none;
