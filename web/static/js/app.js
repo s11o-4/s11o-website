@@ -486,8 +486,8 @@
     ];
 
     const FLIP_MS = 540; // keep in sync with the .magic-card 0.5s transition
-    const BACK_MS = 3200; // how long the eye stares before the card flips
-    const FRONT_MS = 5200; // how long a project stays face up
+    const BACK_MS = 2200; // how long the eye stares before the card flips
+    const FRONT_MS = 3200; // how long a project stays face up
     const FLIP_LOCK_MS = 620; // ignore clicks mid-flip
 
     const indexEl = document.getElementById("projectIndex");
