@@ -1574,15 +1574,15 @@ main,
 }
 
 .contact-wing--left {
-    top: calc(50% - 0.925rem);
-    right: calc(100% - 0.55rem);
+    top: calc(50% - 0.95rem);
+    right: calc(100% - 0.1rem);
     transform-origin: 96% 50%;
     animation: wing-flap-left 0.52s ease-in-out infinite;
 }
 
 .contact-wing--right {
-    top: calc(50% - 0.925rem);
-    left: calc(100% - 0.55rem);
+    top: calc(50% - 0.95rem);
+    left: calc(100% - 0.1rem);
     transform-origin: 4% 50%;
     animation: wing-flap-right 0.52s ease-in-out infinite;
 }
