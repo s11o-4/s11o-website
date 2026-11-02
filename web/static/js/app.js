@@ -193,8 +193,8 @@
       "Life?",
       "Memento Mori",
       "Conversion, software version 7.0",
+      "What am I saying?!?!",
       "Computers!",
-      "Lain",
       "This site is bleeding",
       "Why you keep reading this?",
       "You've still got hell",
@@ -203,9 +203,19 @@
       "When We All Fall Asleep, Where Do We Go?",
     ];
     const heroTitle = heroWord.closest(".hero-title");
+    const hero = heroWord.closest(".hero");
     let heroIndex = 0;
+    let swapping = false;
 
-    function hauntNextWord() {
+    const heroDelay = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+
+    /* each swap is a little horror movie:
+       the title bleeds and a red line sweeps across the screen,
+       everything goes black, and the next phrase rises from the dark */
+    async function hauntNextWord() {
+      if (swapping) return;
+      swapping = true;
+
       let next;
       do {
         next = Math.floor(Math.random() * HERO_WORDS.length);
@@ -213,17 +223,30 @@
       heroIndex = next;
       const word = HERO_WORDS[heroIndex];
 
-      // keep long phrases from outgrowing the hero
+      // 1. bleed: the old word drowns in red while a blood line sweeps
+      hero.classList.add("hero-bleed");
+      await heroDelay(640);
+
+      // 2. blackout: the screen goes completely dark
+      hero.classList.add("hero-dark");
+      await heroDelay(420);
+
+      // 3. swap the word in the dark
       heroTitle.classList.remove("hero-title--sm", "hero-title--md");
       if (word.length > 14) heroTitle.classList.add("hero-title--sm");
       else if (word.length > 9) heroTitle.classList.add("hero-title--md");
-
       heroWord.classList.remove("hero-word-swap");
-      void heroWord.offsetWidth; // restart the glitch animation
       heroWord.textContent = word;
+      hero.classList.remove("hero-bleed");
+      await heroDelay(320);
+
+      // 4. reappear: the dark lifts and the new phrase glitches in
+      hero.classList.remove("hero-dark");
+      void heroWord.offsetWidth; // restart the glitch animation
       heroWord.classList.add("hero-word-swap");
 
-      window.setTimeout(hauntNextWord, 2600 + Math.random() * 2200);
+      swapping = false;
+      window.setTimeout(hauntNextWord, 2400 + Math.random() * 2400);
     }
 
     if (!REDUCED_MOTION) {
@@ -270,6 +293,106 @@
       requestAnimationFrame(catFollow);
     }
     requestAnimationFrame(catFollow);
+  }
+
+  /* ── background eyes: ghost eyes that haunt the void ──────── */
+
+  const eyesLayer = document.getElementById("eyesLayer");
+  if (eyesLayer) {
+    const EYE_COUNT = REDUCED_MOTION
+      ? Math.min(3, Math.max(2, Math.floor((window.innerWidth * window.innerHeight) / 220000)))
+      : Math.min(9, Math.max(4, Math.floor((window.innerWidth * window.innerHeight) / 150000)));
+    const eyeSvg = `
+      <svg viewBox="0 0 20 12" aria-hidden="true">
+        <path d="M1.5 6 Q10 -3.5 18.5 6 Q10 15.5 1.5 6 Z" fill="#0c0205" stroke="rgba(251,12,44,.6)" stroke-width="1"/>
+        <g class="eye-iris">
+          <circle cx="10" cy="6" r="3.1" fill="#fb0c2c"/>
+          <circle cx="10" cy="6" r="1.5" fill="#050102"/>
+        </g>
+      </svg>`;
+    const eyes = [];
+    const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    function scheduleBlink(eye) {
+      if (REDUCED_MOTION) return;
+      eye.blinkTimer = window.setTimeout(() => {
+        eye.el.classList.add("blink");
+        window.setTimeout(() => eye.el.classList.remove("blink"), 220);
+        scheduleBlink(eye);
+      }, 1800 + Math.random() * 3200);
+    }
+
+    function spawnEye() {
+      const el = document.createElement("div");
+      el.className = "bg-eye";
+      el.innerHTML = eyeSvg;
+      const size = 40 + Math.random() * 40;
+      el.style.setProperty("--eye-size", `${size.toFixed(1)}px`);
+      el.style.left = `${2 + Math.random() * 92}%`;
+      el.style.top = `${4 + Math.random() * 84}%`;
+      el.style.setProperty("--eye-opacity", (0.35 + Math.random() * 0.4).toFixed(2));
+      eyesLayer.appendChild(el);
+
+      const eye = { el, size, blinkTimer: 0, killTimer: 0 };
+      eyes.push(eye);
+
+      // fade the eye into existence
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+
+      if (!REDUCED_MOTION) {
+        scheduleBlink(eye);
+        // every eye eventually closes forever… and another one opens
+        eye.killTimer = window.setTimeout(() => {
+          el.classList.remove("in");
+          window.setTimeout(() => {
+            el.remove();
+            eyes.splice(eyes.indexOf(eye), 1);
+          }, 900);
+        }, 6000 + Math.random() * 7000);
+      }
+      return eye;
+    }
+
+    // keep the void populated: eyes wink in and out forever
+    if (!REDUCED_MOTION) {
+      (function populate() {
+        if (eyes.length < EYE_COUNT) spawnEye();
+        window.setTimeout(populate, 500 + Math.random() * 1100);
+      })();
+    } else {
+      for (let i = 0; i < EYE_COUNT; i += 1) spawnEye();
+    }
+
+    // the pupils follow the visitor
+    if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      window.addEventListener(
+        "mousemove",
+        (event) => {
+          pointer.x = event.clientX;
+          pointer.y = event.clientY;
+        },
+        { passive: true },
+      );
+
+      (function trackEyes() {
+        for (const eye of eyes) {
+          const rect = eye.el.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = pointer.x - cx;
+          const dy = pointer.y - cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          const max = eye.size * 0.045;
+          const pull = Math.min(dist / 240, 1);
+          const iris = eye.el.querySelector(".eye-iris");
+          iris.setAttribute(
+            "transform",
+            `translate(${(((dx / dist) * max * pull).toFixed(2))} ${(((dy / dist) * max * pull).toFixed(2))})`,
+          );
+        }
+        requestAnimationFrame(trackEyes);
+      })();
+    }
   }
 
   /* ── projects carousel: arrow buttons + snap scrolling ────── */
