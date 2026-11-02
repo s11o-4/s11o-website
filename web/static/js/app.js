@@ -590,15 +590,32 @@
       else flipToFront();
     }
 
-    magicCard.addEventListener("click", () => {
+    // the click that kills the eye gets one slow, cinematic flip so the
+    // visitor can watch the eye die before the card turns away; every
+    // later flip goes back to its normal speed
+    const SLOW_FLIP_MS = 1000;
+    let slowFlipTimer = 0;
+
+    function activateCard() {
+      const killingClick = !eyeHurt && !isFront && !REDUCED_MOTION;
+      if (killingClick) {
+        window.setTimeout(() => {
+          window.clearTimeout(slowFlipTimer);
+          magicCard.style.transitionDuration = `${SLOW_FLIP_MS}ms`;
+          slowFlipTimer = window.setTimeout(() => {
+            magicCard.style.transitionDuration = "";
+          }, SLOW_FLIP_MS + 80);
+          flipNow();
+        }, 900);
+      }
       hurtEye();
-      flipNow();
-    });
+    }
+
+    magicCard.addEventListener("click", activateCard);
     magicCard.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        hurtEye();
-        flipNow();
+        activateCard();
       }
     });
 
