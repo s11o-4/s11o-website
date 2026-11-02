@@ -1000,7 +1000,7 @@ main,
     border-radius: 20px;
     cursor: pointer;
     transform-style: preserve-3d;
-    transition: transform 0.9s cubic-bezier(0.35, 0.1, 0.25, 1);
+    transition: transform 0.5s cubic-bezier(0.4, 0.1, 0.25, 1);
 }
 
 .magic-card.is-front {
@@ -1022,7 +1022,7 @@ main,
     -webkit-backface-visibility: hidden;
 }
 
-/* ── the back: a void with a watching eye ───────────────────── */
+/* ── the back: a void with a watching eye and a hungry mouth ── */
 
 .magic-face--back {
     background: radial-gradient(
@@ -1031,8 +1031,12 @@ main,
         rgba(15, 3, 6, 0.96) 34%,
         #050102 74%
     );
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    padding: 2.2rem 2.4rem 2.4rem;
     box-shadow: 0 0 54px rgba(251, 12, 44, 0.16);
 }
 
@@ -1088,8 +1092,8 @@ main,
 .magic-eye {
     position: relative;
     z-index: 1;
-    width: 62%;
-    max-width: 300px;
+    width: 48%;
+    max-width: 240px;
     aspect-ratio: 1;
     animation: magic-eye-breathe 3.4s ease-in-out infinite;
 }
@@ -1169,10 +1173,7 @@ main,
 }
 
 .magic-back-caption {
-    position: absolute;
-    bottom: 1.2rem;
-    left: 0;
-    right: 0;
+    position: relative;
     z-index: 1;
     margin: 0;
     text-align: center;
@@ -1182,12 +1183,92 @@ main,
     text-transform: uppercase;
 }
 
+/* the mouth at the bottom: two tongues licking the void */
+.magic-mouth {
+    position: relative;
+    z-index: 1;
+    width: 52%;
+    max-width: 260px;
+    filter: drop-shadow(0 0 12px rgba(251, 12, 44, 0.45));
+    transform-origin: 50% 30%;
+    animation: magic-mouth-breathe 3.4s ease-in-out infinite;
+}
+
+.magic-mouth svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+@keyframes magic-mouth-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scaleY(1.12) scaleX(0.96); }
+}
+
+.mouth-cavity {
+    fill: #0a0204;
+    stroke: #fb0c2c;
+    stroke-width: 2;
+}
+
+.mouth-teeth {
+    fill: #e8ddd0;
+    stroke: rgba(115, 1, 2, 0.8);
+    stroke-width: 0.8;
+}
+
+.mouth-tongue {
+    fill: #8f0018;
+    stroke: #fb0c2c;
+    stroke-width: 1.4;
+    transform-box: fill-box;
+    transform-origin: 50% 10%;
+    animation: tongue-wiggle 2.6s ease-in-out infinite;
+}
+
+.mouth-tongue--right {
+    animation-delay: -1.3s;
+    animation-duration: 3.1s;
+}
+
+.mouth-tongue-line {
+    fill: none;
+    stroke: rgba(251, 12, 44, 0.75);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+}
+
+@keyframes tongue-wiggle {
+    0%, 100% { transform: rotate(3deg); }
+    25% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+    75% { transform: rotate(-3deg); }
+}
+
+.mouth-drool {
+    fill: #fb0c2c;
+    transform-box: fill-box;
+    animation: drool-fall 2.4s ease-in infinite;
+}
+
+.mouth-drool--b {
+    animation-delay: -1.2s;
+    animation-duration: 2.9s;
+}
+
+@keyframes drool-fall {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(16px); opacity: 0; }
+}
+
 /* ── the front: one project at a time ───────────────────────── */
 
 .magic-face--front {
     transform: rotateY(180deg);
     background: var(--panel);
-    padding: 1.5rem 1.6rem 2.1rem;
+    padding: 2.1rem 2.1rem 2.7rem;
     display: flex;
     flex-direction: column;
     box-shadow: 0 0 44px rgba(251, 12, 44, 0.14);
@@ -1228,8 +1309,8 @@ main,
 /* ghost numeral that numbers each project */
 .magic-face--front .card-index {
     position: absolute;
-    top: 1.15rem;
-    right: 1.4rem;
+    top: 1.6rem;
+    right: 1.8rem;
     z-index: 2;
     font-family: var(--font-display);
     font-size: 1.35rem;
@@ -1561,7 +1642,12 @@ main,
     }
 
     .magic-face--front {
-        padding: 1.3rem 1.3rem 2rem;
+        padding: 1.6rem 1.5rem 2.3rem;
+    }
+
+    .magic-face--back {
+        padding: 1.8rem 1.5rem 2rem;
+        gap: 0.9rem;
     }
 
     .magic-face--front h3 {
@@ -1651,6 +1737,9 @@ main,
     .magic-rune-ring,
     .magic-rune-marks,
     .magic-iris-pulse,
+    .magic-mouth,
+    .mouth-tongue,
+    .mouth-drool,
     .magic-face--back::before,
     .magic-face--back::after {
         animation: none;

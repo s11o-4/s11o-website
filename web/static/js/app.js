@@ -475,9 +475,10 @@
       },
     ];
 
+    const FLIP_MS = 540; // keep in sync with the .magic-card 0.5s transition
     const BACK_MS = 3200; // how long the eye stares before the card flips
     const FRONT_MS = 5200; // how long a project stays face up
-    const FLIP_LOCK_MS = 1000; // ignore clicks mid-flip
+    const FLIP_LOCK_MS = 620; // ignore clicks mid-flip
 
     const indexEl = document.getElementById("projectIndex");
     const thumbEl = document.getElementById("projectThumb");
@@ -490,6 +491,7 @@
     let isFront = false;
     let flipLocked = false;
     let flipTimer = 0;
+    let swapTimer = 0;
 
     function renderProject() {
       const project = PROJECTS[projectIdx];
@@ -521,18 +523,27 @@
     }
 
     // the card decides its own rhythm: back… flip… front… flip… back…
-    function scheduleFlip(delayMs, toFront) {
+    function clearFlipTimers() {
       window.clearTimeout(flipTimer);
-      flipTimer = window.setTimeout(() => {
-        if (toFront) {
-          setFace(true);
-        } else {
-          projectIdx = (projectIdx + 1) % PROJECTS.length;
-          renderProject();
-          setFace(false);
-        }
-        scheduleFlip(toFront ? FRONT_MS : BACK_MS, !toFront);
-      }, delayMs);
+      window.clearTimeout(swapTimer);
+    }
+
+    function flipToFront() {
+      clearFlipTimers();
+      setFace(true);
+      flipTimer = window.setTimeout(flipToBack, FRONT_MS);
+    }
+
+    function flipToBack() {
+      clearFlipTimers();
+      setFace(false);
+      // the front is only swapped once it is fully hidden, so the content
+      // never changes in the middle of (or before) the flip
+      swapTimer = window.setTimeout(() => {
+        projectIdx = (projectIdx + 1) % PROJECTS.length;
+        renderProject();
+      }, FLIP_MS + 40);
+      flipTimer = window.setTimeout(flipToFront, BACK_MS);
     }
 
     // clicking (or pressing Enter/Space) forces the card to flip right now
@@ -543,15 +554,8 @@
         flipLocked = false;
       }, FLIP_LOCK_MS);
 
-      if (isFront) {
-        projectIdx = (projectIdx + 1) % PROJECTS.length;
-        renderProject();
-        setFace(false);
-        scheduleFlip(BACK_MS, true);
-      } else {
-        setFace(true);
-        scheduleFlip(FRONT_MS, false);
-      }
+      if (isFront) flipToBack();
+      else flipToFront();
     }
 
     magicCard.addEventListener("click", flipNow);
@@ -567,7 +571,7 @@
     if (REDUCED_MOTION) {
       if (hintEl) hintEl.textContent = "click the card to flip it";
     } else {
-      scheduleFlip(BACK_MS, true);
+      flipTimer = window.setTimeout(flipToFront, BACK_MS);
     }
   }
 
