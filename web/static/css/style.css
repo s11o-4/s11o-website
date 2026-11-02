@@ -1054,7 +1054,6 @@ button:focus-visible {
 .contact-banner {
     text-align: center;
     padding: 3.2rem 1.6rem;
-    background: radial-gradient(ellipse 65% 100% at 50% 0%, rgba(115, 1, 2, 0.3), transparent 70%);
 }
 
 /* three big summoning pills */
@@ -1069,14 +1068,12 @@ button:focus-visible {
 .contact-links .link-blood {
     display: inline-flex;
     align-items: center;
-    gap: 0.85rem;
+    justify-content: center;
+    gap: 3rem;
     border: 0;
-    border-radius: 999px;
-    padding: 0.95rem 2.1rem;
-    font-size: 1.2rem;
+    padding: 3rem 3rem;
     letter-spacing: 0.22em;
     color: var(--ink);
-    background: rgba(251, 12, 44, 0.07);
     transition: background 0.25s ease, color 0.25s ease,
                 box-shadow 0.25s ease, transform 0.15s ease;
 }
@@ -1090,8 +1087,8 @@ button:focus-visible {
 
 /* the recruiter icons sway like hanged charms */
 .contact-links svg {
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 3.5rem;
+    height: 3.5rem;
     flex: none;
     transform-origin: 50% 15%;
     animation: icon-sway 3.8s ease-in-out infinite;
