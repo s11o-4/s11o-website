@@ -145,45 +145,48 @@
             <!-- ── IV. PROJECTS ──────────────────────────────────────── -->
             <section class="section" id="projects">
                 <h2 class="section-title reveal"><span class="numeral">IV.</span> my projects</h2>
-                <div class="project-carousel reveal">
-                    <div class="project-track" id="projectTrack" tabindex="0" aria-label="Projects carousel, scroll sideways">
-                        <article class="card">
-                            <span class="card-index" aria-hidden="true">I.</span>
-                            <div class="thumb">
-                                <img src="/static/img/project-1.svg" alt="Pixel castle icon" loading="lazy" decoding="async" />
+                <div class="project-magic reveal">
+                    <div class="magic-scene">
+                        <div class="magic-card" id="magicCard" role="button" tabindex="0"
+                             aria-label="Haunted project card. It flips on its own; press Enter or click to flip it now.">
+                            <div class="magic-face magic-face--back">
+                                <div class="magic-eye" aria-hidden="true">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle class="magic-rune-ring" cx="60" cy="60" r="52"/>
+                                        <circle class="magic-rune-ring magic-rune-ring--inner" cx="60" cy="60" r="42"/>
+                                        <g class="magic-rune-marks">
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(0 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(45 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(90 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(135 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(180 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(225 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(270 60 60)"/>
+                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(315 60 60)"/>
+                                        </g>
+                                        <path class="magic-eye-lid" d="M14 60 Q60 6 106 60 Q60 114 14 60 Z"/>
+                                        <g class="magic-iris-pulse">
+                                            <circle class="magic-iris" cx="60" cy="60" r="15"/>
+                                            <circle class="magic-pupil" cx="60" cy="60" r="8"/>
+                                            <circle class="magic-glint" cx="65" cy="55" r="3"/>
+                                        </g>
+                                    </svg>
+                                </div>
+                                <p class="magic-back-caption">the card decides when to flip…</p>
                             </div>
-                            <h3>Personal Portfolio</h3>
-                            <p>Go &amp; TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.</p>
-                            <a class="card-link" href="https://www.s11o.me/" target="_blank" rel="noopener">www.s11o.me</a>
-                        </article>
-                        <article class="card">
-                            <span class="card-index" aria-hidden="true">II.</span>
-                            <div class="thumb">
-                                <img src="/static/img/project-2.svg" alt="Pixel moon icon" loading="lazy" decoding="async" />
+                            <div class="magic-face magic-face--front" aria-live="polite">
+                                <span class="card-index" id="projectIndex" aria-hidden="true">I.</span>
+                                <div class="thumb">
+                                    <img id="projectThumb" src="/static/img/project-1.svg" alt="Pixel castle icon" loading="lazy" decoding="async" />
+                                </div>
+                                <h3 id="projectTitle">Personal Portfolio</h3>
+                                <p id="projectDesc">Go &amp; TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.</p>
+                                <a class="card-link" id="projectLink" href="https://www.s11o.me/" target="_blank" rel="noopener">www.s11o.me</a>
+                                <span class="magic-filament" aria-hidden="true"></span>
                             </div>
-                            <h3>Facial Expression Detection</h3>
-                            <p>TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.</p>
-                        </article>
-                        <article class="card">
-                            <span class="card-index" aria-hidden="true">III.</span>
-                            <div class="thumb">
-                                <img src="/static/img/project-4.svg" alt="Pixel skull icon" loading="lazy" decoding="async" />
-                            </div>
-                            <h3>Code Generation Microservice</h3>
-                            <p>Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.</p>
-                        </article>
-                    </div>
-                    <div class="project-carousel-bar">
-                        <p class="project-hint">drag or scroll sideways — more projects are being summoned</p>
-                        <div class="carousel-controls">
-                            <button class="carousel-arrow" id="projectsPrev" type="button" aria-label="Previous projects">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </button>
-                            <button class="carousel-arrow" id="projectsNext" type="button" aria-label="Next projects">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </button>
                         </div>
                     </div>
+                    <p class="project-hint" id="projectHint">the card flips on its own — click it to force the flip</p>
                 </div>
             </section>
 
@@ -208,14 +211,26 @@
                 <h2 class="section-title reveal"><span class="numeral">VI.</span> contact</h2>
                 <div class="contact-banner reveal">
                     <div class="contact-links">
-                        <a class="link-blood" href="https://github.com/s11o-4" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-github"></use></svg>
+                        <a class="link-blood" href="https://github.com/s11o-4" target="_blank" rel="noopener" aria-label="GitHub">
+                            <span class="contact-icon">
+                                <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-github"></use></svg>
+                                <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                            </span>
                         </a>
-                        <a class="link-blood" href="https://www.linkedin.com/in/rubén-reyes-18a45b15a" target="_blank" rel="noopener">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-linkedin"></use></svg>
+                        <a class="link-blood" href="https://www.linkedin.com/in/rubén-reyes-18a45b15a" target="_blank" rel="noopener" aria-label="LinkedIn">
+                            <span class="contact-icon">
+                                <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-linkedin"></use></svg>
+                                <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                            </span>
                         </a>
                         <a class="link-blood" href="#" data-email aria-label="Email">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-email"></use></svg>
+                            <span class="contact-icon">
+                                <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-email"></use></svg>
+                                <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                            </span>
                         </a>
                     </div>
                 </div>

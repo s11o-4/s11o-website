@@ -313,6 +313,29 @@
     const eyes = [];
     const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
 
+    // banishes an eye instantly, whatever the cause (hover, click, or death)
+    function banishEye(eye) {
+      if (!eye || eye.dead) return;
+      eye.dead = true;
+      window.clearTimeout(eye.blinkTimer);
+      window.clearTimeout(eye.killTimer);
+      eye.el.remove();
+      const idx = eyes.indexOf(eye);
+      if (idx !== -1) eyes.splice(idx, 1);
+    }
+
+    // the page content floats above the eyes layer, so real pointer events
+    // never reach the eyes — hit-test them manually instead
+    function eyeAtPoint(x, y) {
+      for (const eye of eyes) {
+        const rect = eye.el.getBoundingClientRect();
+        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          return eye;
+        }
+      }
+      return null;
+    }
+
     function scheduleBlink(eye) {
       if (REDUCED_MOTION) return;
       eye.blinkTimer = window.setTimeout(() => {
@@ -338,20 +361,29 @@
       el.style.setProperty("--eye-opacity", (0.35 + Math.random() * 0.4).toFixed(2));
       eyesLayer.appendChild(el);
 
-      const eye = { el, size, blinkTimer: 0, killTimer: 0 };
+      const eye = { el, size, blinkTimer: 0, killTimer: 0, dead: false };
       eyes.push(eye);
 
       // fade the eye into existence
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
 
+      // direct listeners as a safety net; the pointer tracking below is what
+      // actually catches the visitor's hover/clicks
+      el.addEventListener("mouseenter", () => banishEye(eye));
+      el.addEventListener("click", () => banishEye(eye));
+
       if (!REDUCED_MOTION) {
         scheduleBlink(eye);
         // every eye eventually closes forever… and another one opens
         eye.killTimer = window.setTimeout(() => {
+          if (eye.dead) return;
+          eye.dead = true;
+          window.clearTimeout(eye.blinkTimer);
           el.classList.remove("in");
           window.setTimeout(() => {
             el.remove();
-            eyes.splice(eyes.indexOf(eye), 1);
+            const idx = eyes.indexOf(eye);
+            if (idx !== -1) eyes.splice(idx, 1);
           }, 900);
         }, 6000 + Math.random() * 7000);
       }
@@ -368,17 +400,26 @@
       for (let i = 0; i < EYE_COUNT; i += 1) spawnEye();
     }
 
+    // any eye the cursor passes over (or the visitor taps) vanishes instantly
+    window.addEventListener(
+      "mousemove",
+      (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        banishEye(eyeAtPoint(pointer.x, pointer.y));
+      },
+      { passive: true },
+    );
+    document.addEventListener(
+      "click",
+      (event) => {
+        banishEye(eyeAtPoint(event.clientX, event.clientY));
+      },
+      true,
+    );
+
     // the pupils follow the visitor
     if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      window.addEventListener(
-        "mousemove",
-        (event) => {
-          pointer.x = event.clientX;
-          pointer.y = event.clientY;
-        },
-        { passive: true },
-      );
-
       (function trackEyes() {
         for (const eye of eyes) {
           const rect = eye.el.getBoundingClientRect();
@@ -400,47 +441,134 @@
     }
   }
 
-  /* ── projects carousel: arrow buttons + snap scrolling ────── */
+  /* ── projects: the haunted card that flips on its own ──────── */
 
-  const projectTrack = document.getElementById("projectTrack");
-  if (projectTrack) {
-    const prevBtn = document.getElementById("projectsPrev");
-    const nextBtn = document.getElementById("projectsNext");
+  const magicCard = document.getElementById("magicCard");
+  if (magicCard) {
+    const PROJECTS = [
+      {
+        index: "I.",
+        img: "/static/img/project-1.svg",
+        alt: "Pixel castle icon",
+        title: "Personal Portfolio",
+        desc: "Go & TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.",
+        link: "https://www.s11o.me/",
+        linkText: "www.s11o.me",
+      },
+      {
+        index: "II.",
+        img: "/static/img/project-2.svg",
+        alt: "Pixel moon icon",
+        title: "Facial Expression Detection",
+        desc: "TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.",
+        link: null,
+        linkText: "",
+      },
+      {
+        index: "III.",
+        img: "/static/img/project-4.svg",
+        alt: "Pixel skull icon",
+        title: "Code Generation Microservice",
+        desc: "Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.",
+        link: null,
+        linkText: "",
+      },
+    ];
 
-    const cardStep = () => {
-      const card = projectTrack.querySelector(".card");
-      if (!card) return 320;
-      const gap = parseFloat(getComputedStyle(projectTrack).gap) || 0;
-      return card.getBoundingClientRect().width + gap;
-    };
+    const BACK_MS = 3200; // how long the eye stares before the card flips
+    const FRONT_MS = 5200; // how long a project stays face up
+    const FLIP_LOCK_MS = 1000; // ignore clicks mid-flip
 
-    const updateArrows = () => {
-      if (!prevBtn || !nextBtn) return;
-      const maxScroll = projectTrack.scrollWidth - projectTrack.clientWidth - 4;
-      prevBtn.disabled = projectTrack.scrollLeft <= 4;
-      nextBtn.disabled = projectTrack.scrollLeft >= maxScroll;
-    };
+    const indexEl = document.getElementById("projectIndex");
+    const thumbEl = document.getElementById("projectThumb");
+    const titleEl = document.getElementById("projectTitle");
+    const descEl = document.getElementById("projectDesc");
+    const linkEl = document.getElementById("projectLink");
+    const hintEl = document.getElementById("projectHint");
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () =>
-        projectTrack.scrollBy({
-          left: -cardStep(),
-          behavior: REDUCED_MOTION ? "auto" : "smooth",
-        }),
+    let projectIdx = 0;
+    let isFront = false;
+    let flipLocked = false;
+    let flipTimer = 0;
+
+    function renderProject() {
+      const project = PROJECTS[projectIdx];
+      indexEl.textContent = project.index;
+      thumbEl.src = project.img;
+      thumbEl.alt = project.alt;
+      titleEl.textContent = project.title;
+      descEl.textContent = project.desc;
+      if (project.link) {
+        linkEl.href = project.link;
+        linkEl.textContent = project.linkText;
+        linkEl.style.display = "";
+      } else {
+        linkEl.removeAttribute("href");
+        linkEl.textContent = "";
+        linkEl.style.display = "none";
+      }
+    }
+
+    function setFace(front) {
+      isFront = front;
+      magicCard.classList.toggle("is-front", front);
+      magicCard.setAttribute(
+        "aria-label",
+        front
+          ? `${PROJECTS[projectIdx].title} — press Enter or click to flip the card back`
+          : "Haunted card back — press Enter or click to flip the card",
       );
     }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () =>
-        projectTrack.scrollBy({
-          left: cardStep(),
-          behavior: REDUCED_MOTION ? "auto" : "smooth",
-        }),
-      );
+
+    // the card decides its own rhythm: back… flip… front… flip… back…
+    function scheduleFlip(delayMs, toFront) {
+      window.clearTimeout(flipTimer);
+      flipTimer = window.setTimeout(() => {
+        if (toFront) {
+          setFace(true);
+        } else {
+          projectIdx = (projectIdx + 1) % PROJECTS.length;
+          renderProject();
+          setFace(false);
+        }
+        scheduleFlip(toFront ? FRONT_MS : BACK_MS, !toFront);
+      }, delayMs);
     }
 
-    projectTrack.addEventListener("scroll", updateArrows, { passive: true });
-    window.addEventListener("resize", updateArrows);
-    updateArrows();
+    // clicking (or pressing Enter/Space) forces the card to flip right now
+    function flipNow() {
+      if (flipLocked) return;
+      flipLocked = true;
+      window.setTimeout(() => {
+        flipLocked = false;
+      }, FLIP_LOCK_MS);
+
+      if (isFront) {
+        projectIdx = (projectIdx + 1) % PROJECTS.length;
+        renderProject();
+        setFace(false);
+        scheduleFlip(BACK_MS, true);
+      } else {
+        setFace(true);
+        scheduleFlip(FRONT_MS, false);
+      }
+    }
+
+    magicCard.addEventListener("click", flipNow);
+    magicCard.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        flipNow();
+      }
+    });
+
+    renderProject();
+    setFace(false);
+    if (REDUCED_MOTION) {
+      if (hintEl) hintEl.textContent = "click the card to flip it";
+    } else {
+      scheduleFlip(BACK_MS, true);
+    }
   }
 
   /* ── reveal-on-scroll for sections ──────────────────────── */
