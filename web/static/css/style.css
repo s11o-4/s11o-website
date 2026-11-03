@@ -613,7 +613,10 @@ main,
 
 .about-col p {
     margin: 0;
-    color: #cfc6b4;
+    color: var(--ink);
+    font-size: 1.4rem;
+    text-align: justify;
+    hyphens: auto;
 }
 
 /* the intro column stretches to the portrait's height, filling every row */
@@ -1866,6 +1869,10 @@ main,
 
     .about-facts li {
         justify-content: center;
+    }
+
+    .about-col p {
+        text-align: left;
     }
 
     .magic-card {
