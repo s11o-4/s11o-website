@@ -207,7 +207,8 @@
     let heroIndex = 0;
     let swapping = false;
 
-    const heroDelay = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    const heroDelay = (ms) =>
+      new Promise((resolve) => window.setTimeout(resolve, ms));
 
     /* each swap is a little horror movie:
        the title slowly starts bleeding, everything shuts down into
@@ -330,7 +331,12 @@
     function spriteAtPoint(x, y) {
       for (const sprite of eyes) {
         const rect = sprite.el.getBoundingClientRect();
-        if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+        if (
+          x >= rect.left &&
+          x <= rect.right &&
+          y >= rect.top &&
+          y <= rect.bottom
+        ) {
           return sprite;
         }
       }
@@ -348,27 +354,33 @@
 
     function scheduleBlink(eye) {
       if (REDUCED_MOTION) return;
-      eye.blinkTimer = window.setTimeout(() => {
-        eye.el.classList.add("blink");
-        window.setTimeout(() => eye.el.classList.remove("blink"), 220);
-        scheduleBlink(eye);
-      }, 1800 + Math.random() * 3200);
+      eye.blinkTimer = window.setTimeout(
+        () => {
+          eye.el.classList.add("blink");
+          window.setTimeout(() => eye.el.classList.remove("blink"), 220);
+          scheduleBlink(eye);
+        },
+        1800 + Math.random() * 3200,
+      );
     }
 
     // every eye eventually fades forever… and another one opens
     function scheduleDeath(sprite) {
       if (REDUCED_MOTION) return;
-      sprite.killTimer = window.setTimeout(() => {
-        if (sprite.dead) return;
-        sprite.dead = true;
-        window.clearTimeout(sprite.blinkTimer);
-        sprite.el.classList.remove("in");
-        window.setTimeout(() => {
-          sprite.el.remove();
-          const idx = sprite.list.indexOf(sprite);
-          if (idx !== -1) sprite.list.splice(idx, 1);
-        }, 900);
-      }, 6000 + Math.random() * 7000);
+      sprite.killTimer = window.setTimeout(
+        () => {
+          if (sprite.dead) return;
+          sprite.dead = true;
+          window.clearTimeout(sprite.blinkTimer);
+          sprite.el.classList.remove("in");
+          window.setTimeout(() => {
+            sprite.el.remove();
+            const idx = sprite.list.indexOf(sprite);
+            if (idx !== -1) sprite.list.splice(idx, 1);
+          }, 900);
+        },
+        6000 + Math.random() * 7000,
+      );
     }
 
     function spawnEye() {
@@ -378,14 +390,26 @@
       const size = 40 + Math.random() * 40;
       el.style.setProperty("--eye-size", `${size.toFixed(1)}px`);
       positionSprite(el, size, 0.6);
-      el.style.setProperty("--eye-opacity", (0.35 + Math.random() * 0.4).toFixed(2));
+      el.style.setProperty(
+        "--eye-opacity",
+        (0.35 + Math.random() * 0.4).toFixed(2),
+      );
       eyesLayer.appendChild(el);
 
-      const eye = { el, size, list: eyes, blinkTimer: 0, killTimer: 0, dead: false };
+      const eye = {
+        el,
+        size,
+        list: eyes,
+        blinkTimer: 0,
+        killTimer: 0,
+        dead: false,
+      };
       eyes.push(eye);
 
       // fade the eye into existence
-      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => el.classList.add("in")),
+      );
 
       // direct listeners as a safety net; the pointer tracking below is what
       // actually catches the visitor's hover/clicks
@@ -426,7 +450,10 @@
     );
 
     // the pupils follow the visitor
-    if (!REDUCED_MOTION && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (
+      !REDUCED_MOTION &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
       (function trackEyes() {
         for (const eye of eyes) {
           const rect = eye.el.getBoundingClientRect();
@@ -440,7 +467,7 @@
           const iris = eye.el.querySelector(".eye-iris");
           iris.setAttribute(
             "transform",
-            `translate(${(((dx / dist) * max * pull).toFixed(2))} ${(((dy / dist) * max * pull).toFixed(2))})`,
+            `translate(${((dx / dist) * max * pull).toFixed(2)} ${((dy / dist) * max * pull).toFixed(2)})`,
           );
         }
         requestAnimationFrame(trackEyes);
@@ -488,7 +515,7 @@
     const FLIP_MS = 540; // keep in sync with the .magic-card 0.5s transition
     const BACK_MS = 2200; // how long the eye stares before the card flips
     const FRONT_MS = 3200; // how long a project stays face up
-    const FLIP_LOCK_MS = 620; // ignore clicks mid-flip
+    const FLIP_LOCK_MS = 550; // ignore clicks mid-flip
 
     const indexEl = document.getElementById("projectIndex");
     const thumbEl = document.getElementById("projectThumb");
@@ -573,9 +600,12 @@
       if (!eyeEl || eyeHurt) return;
       eyeHurt = true;
       eyeEl.classList.add("is-hurt");
-      window.setTimeout(() => {
-        eyeEl.classList.add("is-dead");
-      }, REDUCED_MOTION ? 0 : EYE_HURT_MS);
+      window.setTimeout(
+        () => {
+          eyeEl.classList.add("is-dead");
+        },
+        REDUCED_MOTION ? 0 : EYE_HURT_MS,
+      );
     }
 
     // clicking (or pressing Enter/Space) forces the card to flip right now
@@ -598,17 +628,19 @@
 
     function activateCard() {
       const killingClick = !eyeHurt && !isFront && !REDUCED_MOTION;
-      if (killingClick) {
-        window.setTimeout(() => {
-          window.clearTimeout(slowFlipTimer);
-          magicCard.style.transitionDuration = `${SLOW_FLIP_MS}ms`;
-          slowFlipTimer = window.setTimeout(() => {
-            magicCard.style.transitionDuration = "";
-          }, SLOW_FLIP_MS + 80);
-          flipNow();
-        }, 900);
+      if (!killingClick) {
+        flipNow();
+        return;
       }
       hurtEye();
+      window.setTimeout(() => {
+        window.clearTimeout(slowFlipTimer);
+        magicCard.style.transitionDuration = `${SLOW_FLIP_MS}ms`;
+        slowFlipTimer = window.setTimeout(() => {
+          magicCard.style.transitionDuration = "";
+        }, SLOW_FLIP_MS + 80);
+        flipNow();
+      }, 1000);
     }
 
     magicCard.addEventListener("click", activateCard);
