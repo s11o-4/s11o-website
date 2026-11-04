@@ -485,30 +485,50 @@
         img: "/static/img/project-1.svg",
         alt: "Pixel castle icon",
         title: "Personal Portfolio",
-        desc: "Go & TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.",
+        desc: "Go & TypeScript — high-performance personal site combining my capabilities with backend and frontend engineering.",
         link: "https://www.s11o.me/",
         linkText: "www.s11o.me",
-        stack: ["Go", "TypeScript", "HTML/CSS"],
+        stack: ["Go", "Javascript", "HTML/CSS"],
       },
       {
         index: "II.",
         img: "/static/img/project-2.svg",
-        alt: "Pixel moon icon",
+        alt: "hamster photo",
         title: "Facial Expression Detection",
-        desc: "TypeScript — real-time facial expression detection experiment built with Node.js and face-api.js.",
+        desc: "TypeScript — real-time computer vision experiment processing video streams, handling tensor calculations, and classifying facial expressions locally in the browser.",
         link: null,
         linkText: "",
         stack: ["TypeScript", "Node.js", "face-api.js"],
       },
       {
         index: "III.",
-        img: "/static/img/project-4.svg",
-        alt: "Pixel skull icon",
-        title: "Code Generation Microservice",
-        desc: "Exploratory — prototyped a code generation microservice exploring Go, Elixir/Ash, and Angular Schematics.",
+        img: "/static/img/project-2.svg",
+        alt: "Layer 7 Load Balancer architecture and telemetry dashboard",
+        title: "Layer 7 Reverse Proxy & Load Balancer",
+        desc: "Go & TypeScript — concurrent TCP/HTTP reverse proxy featuring round-robin load balancing, active health checks, and a real-time WebSocket telemetry dashboard.",
         link: null,
         linkText: "",
-        stack: ["Go", "Elixir", "Angular"],
+        stack: ["Go", "TypeScript", "TCP", "WebSockets"],
+      },
+      {
+        index: "IV.",
+        img: "/static/img/project-4.svg",
+        alt: "title photo",
+        title: "Amplifiers Website",
+        desc: "Landing page and showcase platform built to present custom electric guitar amplification hardware with responsive design.",
+        link: null,
+        linkText: "",
+        stack: ["Javascript", "Bootstrap", "HTML/CSS"],
+      },
+      {
+        index: "V.",
+        img: "/static/img/project-4.svg",
+        alt: "Photo of FanFighters website",
+        title: "FanFighters Website",
+        desc: "Professional client commission of a responsive landing page highlighting an academic student group's community and activities.",
+        link: null,
+        linkText: "",
+        stack: ["Javascript", "HTML/CSS", "Tailwindcss"],
       },
     ];
 
@@ -640,7 +660,7 @@
           magicCard.style.transitionDuration = "";
         }, SLOW_FLIP_MS + 80);
         flipNow();
-      }, 1000);
+      }, 500);
     }
 
     magicCard.addEventListener("click", activateCard);
