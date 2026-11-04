@@ -8,7 +8,10 @@
         <meta property="og:description" content="My portfolio!" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.s11o.me/" />
-        <meta property="og:image" content="https://s11o.me/static/img/og-cover.jpg" />
+        <meta
+            property="og:image"
+            content="https://s11o.me/static/img/og-cover.jpg"
+        />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
@@ -22,18 +25,37 @@
 
         <div class="cursor-cat" id="cursorCat" aria-hidden="true">
             <div class="cursor-cat-wrap">
-                <svg viewBox="0 0 16 12" role="presentation" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="#14141a" d="M4 0h2v1H4z M10 0h2v1H10z M3 1h1v1H3z M6 1h1v1H6z M9 1h1v1H9z M12 1h1v1H12z M3 2h10v1H3z M2 3h12v1H2z M2 4h3v1H2z M7 4h2v1H7z M11 4h3v1H11z M2 5h12v1H2z M3 6h10v1H3z M3 7h10v1H3z M3 8h11v1H3z M3 9h9v1H3z M13 9h2v1H13z M4 10h12v1H4z M5 11h6v1H5z M13 11h2v1H13z"/>
-                    <path fill="#730102" d="M4 1h2v1H4z M10 1h2v1H10z"/>
-                    <path fill="#fb0c2c" d="M5 4h2v1H5z M9 4h2v1H9z"/>
+                <svg
+                    viewBox="0 0 16 12"
+                    role="presentation"
+                    shape-rendering="crispEdges"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        fill="#14141a"
+                        d="M4 0h2v1H4z M10 0h2v1H10z M3 1h1v1H3z M6 1h1v1H6z M9 1h1v1H9z M12 1h1v1H12z M3 2h10v1H3z M2 3h12v1H2z M2 4h3v1H2z M7 4h2v1H7z M11 4h3v1H11z M2 5h12v1H2z M3 6h10v1H3z M3 7h10v1H3z M3 8h11v1H3z M3 9h9v1H3z M13 9h2v1H13z M4 10h12v1H4z M5 11h6v1H5z M13 11h2v1H13z"
+                    />
+                    <path fill="#730102" d="M4 1h2v1H4z M10 1h2v1H10z" />
+                    <path fill="#fb0c2c" d="M5 4h2v1H5z M9 4h2v1H9z" />
                 </svg>
             </div>
         </div>
 
-        <div class="dice-modal" id="diceModal" role="dialog" aria-modal="true" aria-label="A haunted die rolls to welcome you">
+        <div
+            class="dice-modal"
+            id="diceModal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="A haunted die rolls to welcome you"
+        >
             <div class="dice-modal-stage">
                 <div class="dice3d-wrap">
-                    <div class="dice3d" id="dice3d" role="img" aria-label="A die rolling">
+                    <div
+                        class="dice3d"
+                        id="dice3d"
+                        role="img"
+                        aria-label="A die rolling"
+                    >
                         <div class="dice3d-face front"></div>
                         <div class="dice3d-face back"></div>
                         <div class="dice3d-face top"></div>
@@ -48,32 +70,47 @@
         <main id="top">
             <section class="hero" id="dice">
                 <div class="hero-blackout" aria-hidden="true"></div>
-                <h1 class="hero-title reveal"><a href="https://www.s11o.me/" id="heroWord">s11o.me</a></h1>
+                <h1 class="hero-title reveal">
+                    <a href="https://www.s11o.me/" id="heroWord">s11o.me</a>
+                </h1>
             </section>
 
             <section class="section" id="about">
-                <h2 class="section-title reveal"><span class="numeral">II.</span> about me</h2>
+                <h2 class="section-title reveal">
+                    <span class="numeral">II.</span> about me
+                </h2>
 
                 <div class="about-layout">
                     <figure class="about-art reveal">
-                        <img src="/static/img/comission2.webp" alt="Commissioned pixel-art portrait of Rubén Siloé Reyes Vallejo" loading="lazy" decoding="async" />
+                        <img
+                            src="/static/img/comission2.webp"
+                            alt="Commissioned pixel-art portrait of Rubén Siloé Reyes Vallejo"
+                            loading="lazy"
+                            decoding="async"
+                        />
                     </figure>
 
                     <div class="about-col about-intro reveal">
                         <h3 class="about-brand">s11o.me</h3>
-                        <p class="lead">Fullstack Software Engineer — More than five years of experience and
-                            two years building enterprise systems for the insurance sector.</p>
+                        <p class="lead">
+                            Fullstack Software Engineer — More than five years
+                            of experience and two years building enterprise
+                            systems for the insurance sector.
+                        </p>
                         <p>
-                            I work with React, Angular, Java, TypeScript, and Elixir, with a strong
-                            algorithmic foundation from competitive programming (ICPC Regionals; former
-                            lead of Tecmilenio's BugBusters team). Right now I am expanding my backend
-                            skills in Go.
+                            I work with React, Angular, Java, TypeScript, and
+                            Elixir, with a strong algorithmic foundation from
+                            competitive programming (ICPC Regionals; former lead
+                            of Tecmilenio's BugBusters team). Right now I am
+                            expanding my backend skills in Go.
                         </p>
                         <ul class="about-facts" id="aboutFacts">
                             <li>My name is Rubén Siloé Reyes Vallejo</li>
                             <li>I'm currenly living in México</li>
                             <li>Currently expanding backend skills in Go</li>
-                            <li>I speak Spanish natively and English fluently.</li>
+                            <li>
+                                I speak Spanish natively and English fluently.
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -82,28 +119,150 @@
                     <div class="tech-ticker">
                         <div class="tech-ticker-track">
                             <ul class="stack-chips">
-                                <li class="chip" title="React"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-react"></use></svg><span class="sr-only">React</span></li>
-                                <li class="chip" title="Angular"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-angular"></use></svg><span class="sr-only">Angular</span></li>
-                                <li class="chip" title="TypeScript"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-typescript"></use></svg><span class="sr-only">TypeScript</span></li>
-                                <li class="chip" title="Elixir"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-elixir"></use></svg><span class="sr-only">Elixir</span></li>
-                                <li class="chip" title="Java"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-java"></use></svg><span class="sr-only">Java</span></li>
-                                <li class="chip" title="Spring Boot"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-spring-boot"></use></svg><span class="sr-only">Spring Boot</span></li>
-                                <li class="chip" title="Docker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-docker"></use></svg><span class="sr-only">Docker</span></li>
-                                <li class="chip" title="Kubernetes"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-kubernetes"></use></svg><span class="sr-only">Kubernetes</span></li>
-                                <li class="chip" title="Redis"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-redis"></use></svg><span class="sr-only">Redis</span></li>
-                                <li class="chip" title="Go (in progress)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-go"></use></svg><span class="sr-only">Go (in progress)</span></li>
+                                <li class="chip" title="React">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-react"
+                                        ></use></svg
+                                    ><span class="sr-only">React</span>
+                                </li>
+                                <li class="chip" title="Angular">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-angular"
+                                        ></use></svg
+                                    ><span class="sr-only">Angular</span>
+                                </li>
+                                <li class="chip" title="TypeScript">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-typescript"
+                                        ></use></svg
+                                    ><span class="sr-only">TypeScript</span>
+                                </li>
+                                <li class="chip" title="Elixir">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-elixir"
+                                        ></use></svg
+                                    ><span class="sr-only">Elixir</span>
+                                </li>
+                                <li class="chip" title="Java">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-java"
+                                        ></use></svg
+                                    ><span class="sr-only">Java</span>
+                                </li>
+                                <li class="chip" title="Spring Boot">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-spring-boot"
+                                        ></use></svg
+                                    ><span class="sr-only">Spring Boot</span>
+                                </li>
+                                <li class="chip" title="Docker">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-docker"
+                                        ></use></svg
+                                    ><span class="sr-only">Docker</span>
+                                </li>
+                                <li class="chip" title="Kubernetes">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-kubernetes"
+                                        ></use></svg
+                                    ><span class="sr-only">Kubernetes</span>
+                                </li>
+                                <li class="chip" title="Redis">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-redis"
+                                        ></use></svg
+                                    ><span class="sr-only">Redis</span>
+                                </li>
+                                <li class="chip" title="Go (in progress)">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-go"
+                                        ></use></svg
+                                    ><span class="sr-only"
+                                        >Go (in progress)</span
+                                    >
+                                </li>
                             </ul>
                             <ul class="stack-chips" aria-hidden="true">
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-react"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-angular"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-typescript"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-elixir"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-java"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-spring-boot"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-docker"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-kubernetes"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-redis"></use></svg></li>
-                                <li class="chip"><svg viewBox="0 0 24 24"><use href="/static/icons/sprite.svg#icon-go"></use></svg></li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-react"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-angular"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-typescript"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-elixir"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-java"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-spring-boot"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-docker"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-kubernetes"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-redis"
+                                        ></use>
+                                    </svg>
+                                </li>
+                                <li class="chip">
+                                    <svg viewBox="0 0 24 24">
+                                        <use
+                                            href="/static/icons/sprite.svg#icon-go"
+                                        ></use>
+                                    </svg>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -112,34 +271,87 @@
 
             <!-- ── III. CV ───────────────────────────────────────────── -->
             <section class="section" id="cv">
-                <h2 class="section-title reveal"><span class="numeral">III.</span> cv</h2>
+                <h2 class="section-title reveal">
+                    <span class="numeral">III.</span> cv
+                </h2>
                 <ol class="timeline">
                     <li class="timeline-item reveal">
-                        <span class="year">feb 2024 – nov 2025</span>
+                        <span class="year">feb 2024 – january 2026</span>
                         <div>
                             <h3>Fullstack Software Engineer — Vordutec</h3>
                             <ul class="cv-bullets">
-                                <li>Delivered Compass, a fully TypeScript insurance platform (Next.js frontend) for a Costa Rica–based client.</li>
-                                <li>Built the Angular frontend for Masterhub (Elixir backend) and Brickstack (Elixir backend built end-to-end by me, shared Angular/TypeScript frontend work).</li>
-                                <li>Owned "Póliza Amigable" end-to-end: a Spring Boot backend with a PDF generation engine, plus the Angular/TypeScript frontend, for Qualitas Perú.</li>
-                                <li>Supported refactors on PIFQ and across other Java, Angular, and Elixir codebases; deployed services with Docker and Kubernetes.</li>
+                                <li>
+                                    Delivered Compass, a multi-tenant insurance
+                                    platform tailored for a Costa Rica–based
+                                    client.
+                                </li>
+                                <li>
+                                    Built Masterhub, a system enabling insurance
+                                    brokers to generate simultaneous quotes
+                                    across multiple car insurance companies.
+                                </li>
+                                <li>
+                                    Developed Brickstack, an internal system
+                                    designed to accelerate product development
+                                    using predefined components.
+                                </li>
+                                <li>
+                                    Owned "Póliza Amigable" end-to-end for
+                                    Quálitas Perú, delivering a complete backend
+                                    quote and PDF-generation engine alongside a
+                                    responsive client interface.
+                                </li>
+                                <li>
+                                    Supported critical refactors on PIFQ and
+                                    across multiple legacy codebases, and
+                                    managed containerized production
+                                    deployments.
+                                </li>
                             </ul>
                         </div>
                     </li>
                     <li class="timeline-item reveal">
                         <span class="year">aug 2022 – aug 2026</span>
                         <div>
-                            <h3>B.Eng. in Software Engineering — Tecmilenio University</h3>
-                            <p>ICPC Regionals; former lead of Tecmilenio's BugBusters team.</p>
+                            <h3>
+                                B.Eng. in Software Engineering — Tecmilenio
+                                University
+                            </h3>
+                            <p>
+                                Led Tecmilenio's BugBusters team to a
+                                first-place regional victory at the ICPC,
+                                ranking as the top-performing campus across the
+                                entire university system.
+                            </p>
                         </div>
                     </li>
                 </ol>
                 <div class="cv-actions reveal">
                     <a class="cv-download" href="/static/cv.pdf" download>
                         <span class="contact-icon">
-                            <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-download"></use></svg>
-                            <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                            <svg
+                                class="contact-wing contact-wing--left"
+                                viewBox="0 0 40 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"
+                                />
+                            </svg>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use
+                                    href="/static/icons/sprite.svg#icon-download"
+                                ></use>
+                            </svg>
+                            <svg
+                                class="contact-wing contact-wing--right"
+                                viewBox="0 0 40 24"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"
+                                />
+                            </svg>
                         </span>
                         <span class="cv-download-label">download</span>
                     </a>
@@ -148,55 +360,209 @@
 
             <!-- ── IV. PROJECTS ──────────────────────────────────────── -->
             <section class="section" id="projects">
-                <h2 class="section-title reveal"><span class="numeral">IV.</span> my projects</h2>
+                <h2 class="section-title reveal">
+                    <span class="numeral">IV.</span> my projects
+                </h2>
                 <div class="project-magic reveal">
                     <div class="magic-scene">
-                        <div class="magic-card" id="magicCard" role="button" tabindex="0"
-                             aria-label="Haunted project card. It flips on its own; press Enter or click to flip it now.">
+                        <div
+                            class="magic-card"
+                            id="magicCard"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Haunted project card. It flips on its own; press Enter or click to flip it now."
+                        >
                             <div class="magic-face magic-face--back">
-                                <span class="magic-frame" aria-hidden="true"></span>
-                                <span class="magic-holo" aria-hidden="true"></span>
-                                <span class="magic-halo magic-halo--outer" aria-hidden="true"></span>
-                                <span class="magic-halo magic-halo--inner" aria-hidden="true"></span>
-                                <span class="magic-sigil magic-sigil--tl" aria-hidden="true">☾</span>
-                                <span class="magic-sigil magic-sigil--tr" aria-hidden="true">☽</span>
-                                <span class="magic-sigil magic-sigil--bl" aria-hidden="true">✦</span>
-                                <span class="magic-sigil magic-sigil--br" aria-hidden="true">✧</span>
-                                <div class="magic-eye" id="magicEye" aria-hidden="true">
+                                <span
+                                    class="magic-frame"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="magic-holo"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="magic-halo magic-halo--outer"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="magic-halo magic-halo--inner"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="magic-sigil magic-sigil--tl"
+                                    aria-hidden="true"
+                                    >☾</span
+                                >
+                                <span
+                                    class="magic-sigil magic-sigil--tr"
+                                    aria-hidden="true"
+                                    >☽</span
+                                >
+                                <span
+                                    class="magic-sigil magic-sigil--bl"
+                                    aria-hidden="true"
+                                    >✦</span
+                                >
+                                <span
+                                    class="magic-sigil magic-sigil--br"
+                                    aria-hidden="true"
+                                    >✧</span
+                                >
+                                <div
+                                    class="magic-eye"
+                                    id="magicEye"
+                                    aria-hidden="true"
+                                >
                                     <svg viewBox="0 0 120 120">
-                                        <circle class="magic-rune-ring" cx="60" cy="60" r="52"/>
-                                        <circle class="magic-rune-ring magic-rune-ring--inner" cx="60" cy="60" r="42"/>
+                                        <circle
+                                            class="magic-rune-ring"
+                                            cx="60"
+                                            cy="60"
+                                            r="52"
+                                        />
+                                        <circle
+                                            class="magic-rune-ring magic-rune-ring--inner"
+                                            cx="60"
+                                            cy="60"
+                                            r="42"
+                                        />
                                         <g class="magic-rune-marks">
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(0 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(45 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(90 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(135 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(180 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(225 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(270 60 60)"/>
-                                            <rect x="57.5" y="3.5" width="5" height="5" transform="rotate(315 60 60)"/>
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(0 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(45 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(90 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(135 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(180 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(225 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(270 60 60)"
+                                            />
+                                            <rect
+                                                x="57.5"
+                                                y="3.5"
+                                                width="5"
+                                                height="5"
+                                                transform="rotate(315 60 60)"
+                                            />
                                         </g>
-                                        <path class="magic-eye-lid" d="M14 60 Q60 6 106 60 Q60 114 14 60 Z"/>
+                                        <path
+                                            class="magic-eye-lid"
+                                            d="M14 60 Q60 6 106 60 Q60 114 14 60 Z"
+                                        />
                                         <g class="magic-iris-pulse">
-                                            <circle class="magic-iris" cx="60" cy="60" r="15"/>
-                                            <circle class="magic-pupil" cx="60" cy="60" r="8"/>
-                                            <circle class="magic-glint" cx="65" cy="55" r="3"/>
+                                            <circle
+                                                class="magic-iris"
+                                                cx="60"
+                                                cy="60"
+                                                r="15"
+                                            />
+                                            <circle
+                                                class="magic-pupil"
+                                                cx="60"
+                                                cy="60"
+                                                r="8"
+                                            />
+                                            <circle
+                                                class="magic-glint"
+                                                cx="65"
+                                                cy="55"
+                                                r="3"
+                                            />
                                         </g>
                                     </svg>
                                 </div>
                             </div>
-                            <div class="magic-face magic-face--front" aria-live="polite">
-                                <span class="magic-frame" aria-hidden="true"></span>
-                                <span class="card-index" id="projectIndex" aria-hidden="true">I.</span>
+                            <div
+                                class="magic-face magic-face--front"
+                                aria-live="polite"
+                            >
+                                <span
+                                    class="magic-frame"
+                                    aria-hidden="true"
+                                ></span>
+                                <span
+                                    class="card-index"
+                                    id="projectIndex"
+                                    aria-hidden="true"
+                                    >I.</span
+                                >
                                 <div class="thumb">
-                                    <img id="projectThumb" src="/static/img/project-1.svg" alt="Pixel castle icon" loading="lazy" decoding="async" />
-                                    <span class="thumb-vignette" aria-hidden="true"></span>
+                                    <img
+                                        id="projectThumb"
+                                        src="/static/img/project-1.svg"
+                                        alt="Pixel castle icon"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    <span
+                                        class="thumb-vignette"
+                                        aria-hidden="true"
+                                    ></span>
                                 </div>
                                 <h3 id="projectTitle">Personal Portfolio</h3>
-                                <p id="projectDesc">Go &amp; TypeScript — personal site combining a Go backend with a TypeScript frontend, built to strengthen Go skills ahead of technical interviews.</p>
-                                <ul class="project-stack" id="projectStack" aria-label="Technologies used"></ul>
-                                <a class="card-link" id="projectLink" href="https://www.s11o.me/" target="_blank" rel="noopener">www.s11o.me</a>
-                                <span class="magic-filament" aria-hidden="true"></span>
+                                <p id="projectDesc">
+                                    Go &amp; TypeScript — personal site
+                                    combining a Go backend with a TypeScript
+                                    frontend, built to strengthen Go skills
+                                    ahead of technical interviews.
+                                </p>
+                                <ul
+                                    class="project-stack"
+                                    id="projectStack"
+                                    aria-label="Technologies used"
+                                ></ul>
+                                <a
+                                    class="card-link"
+                                    id="projectLink"
+                                    href="https://www.s11o.me/"
+                                    target="_blank"
+                                    rel="noopener"
+                                    >www.s11o.me</a
+                                >
+                                <span
+                                    class="magic-filament"
+                                    aria-hidden="true"
+                                ></span>
                             </div>
                         </div>
                     </div>
@@ -205,10 +571,17 @@
 
             <!-- ── V. ROLL THE DICE ───────────────────────────────────── -->
             <section class="section" id="roll">
-                <h2 class="section-title reveal"><span class="numeral">V.</span> roll the dice</h2>
+                <h2 class="section-title reveal">
+                    <span class="numeral">V.</span> roll the dice
+                </h2>
                 <div class="roll-stage reveal">
                     <div class="dice3d-wrap">
-                        <div class="dice3d" id="dice3dRoll" role="img" aria-label="A die that never stops rolling. Click it and it takes you to a random section.">
+                        <div
+                            class="dice3d"
+                            id="dice3dRoll"
+                            role="img"
+                            aria-label="A die that never stops rolling. Click it and it takes you to a random section."
+                        >
                             <div class="dice3d-face front"></div>
                             <div class="dice3d-face back"></div>
                             <div class="dice3d-face top"></div>
@@ -221,28 +594,107 @@
             </section>
 
             <section class="section" id="contact">
-                <h2 class="section-title reveal"><span class="numeral">VI.</span> contact</h2>
+                <h2 class="section-title reveal">
+                    <span class="numeral">VI.</span> contact
+                </h2>
                 <div class="contact-banner reveal">
                     <div class="contact-links">
-                        <a class="link-blood" href="https://github.com/s11o-4" target="_blank" rel="noopener" aria-label="GitHub">
+                        <a
+                            class="link-blood"
+                            href="https://github.com/s11o-4"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="GitHub"
+                        >
                             <span class="contact-icon">
-                                <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-github"></use></svg>
-                                <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                                <svg
+                                    class="contact-wing contact-wing--left"
+                                    viewBox="0 0 40 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"
+                                    />
+                                </svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <use
+                                        href="/static/icons/sprite.svg#icon-github"
+                                    ></use>
+                                </svg>
+                                <svg
+                                    class="contact-wing contact-wing--right"
+                                    viewBox="0 0 40 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"
+                                    />
+                                </svg>
                             </span>
                         </a>
-                        <a class="link-blood" href="https://www.linkedin.com/in/rubén-reyes-18a45b15a" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <a
+                            class="link-blood"
+                            href="https://www.linkedin.com/in/rubén-reyes-18a45b15a"
+                            target="_blank"
+                            rel="noopener"
+                            aria-label="LinkedIn"
+                        >
                             <span class="contact-icon">
-                                <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-linkedin"></use></svg>
-                                <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                                <svg
+                                    class="contact-wing contact-wing--left"
+                                    viewBox="0 0 40 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"
+                                    />
+                                </svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <use
+                                        href="/static/icons/sprite.svg#icon-linkedin"
+                                    ></use>
+                                </svg>
+                                <svg
+                                    class="contact-wing contact-wing--right"
+                                    viewBox="0 0 40 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"
+                                    />
+                                </svg>
                             </span>
                         </a>
-                        <a class="link-blood" href="#" data-email aria-label="Email">
+                        <a
+                            class="link-blood"
+                            href="#"
+                            data-email
+                            aria-label="Email"
+                        >
                             <span class="contact-icon">
-                                <svg class="contact-wing contact-wing--left" viewBox="0 0 40 24" aria-hidden="true"><path d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"/></svg>
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="/static/icons/sprite.svg#icon-email"></use></svg>
-                                <svg class="contact-wing contact-wing--right" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"/></svg>
+                                <svg
+                                    class="contact-wing contact-wing--left"
+                                    viewBox="0 0 40 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M38 3 C30 0 20 0 12 3 C10 1.5 8 3 6 6 C8.5 5.5 9.5 7.5 8 9.5 C11 9 12 11 11 13.5 C14 13 15 15.5 14 18 C17.5 17.5 19 20 19.5 23 C23 20 28 14 33 9 C35 7 37 5 38 3 Z"
+                                    />
+                                </svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <use
+                                        href="/static/icons/sprite.svg#icon-email"
+                                    ></use>
+                                </svg>
+                                <svg
+                                    class="contact-wing contact-wing--right"
+                                    viewBox="0 0 40 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M2 3 C10 0 20 0 28 3 C30 1.5 32 3 34 6 C31.5 5.5 30.5 7.5 32 9.5 C29 9 28 11 29 13.5 C26 13 25 15.5 26 18 C22.5 17.5 21 20 20.5 23 C17 20 12 14 7 9 C5 7 3 5 2 3 Z"
+                                    />
+                                </svg>
                             </span>
                         </a>
                     </div>
@@ -251,7 +703,10 @@
         </main>
 
         <footer class="site-footer">
-            <p class="footnote">&copy; <span id="year">2026</span> <a class="footer-brand" href="https://www.s11o.me/">s11o.me</a></p>
+            <p class="footnote">
+                &copy; <span id="year">2026</span>
+                <a class="footer-brand" href="https://www.s11o.me/">s11o.me</a>
+            </p>
         </footer>
 
         <script src="/static/js/app.js"></script>
