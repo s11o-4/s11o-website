@@ -1,0 +1,22 @@
+# Version control
+.git
+.gitignore
+
+# Build output — recompiled inside the image
+build/
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+id_ed25519*
+github
+github.pub
+
+# OS / editor junk
+.DS_Store
+
+# Docker files themselves
+Dockerfile
+.dockerignore

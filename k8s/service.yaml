@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: s11o-website
+  namespace: s11o-website
+  labels:
+    app: s11o-website
+spec:
+  type: ClusterIP
+  selector:
+    app: s11o-website
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP
