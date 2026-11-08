@@ -516,8 +516,8 @@
         alt: "title photo",
         title: "Amplifiers Website",
         desc: "Landing page and showcase platform built to present custom electric guitar amplification hardware with responsive design.",
-        link: null,
-        linkText: "",
+        link: "https://amplifiers.s11o.me/",
+        linkText: "https://amplifiers.s11o.me/",
         stack: ["Javascript", "Bootstrap", "HTML/CSS"],
       },
       {
@@ -526,8 +526,8 @@
         alt: "Photo of FanFighters website",
         title: "FanFighters Website",
         desc: "Professional client commission of a responsive landing page highlighting an academic student group's community and activities.",
-        link: null,
-        linkText: "",
+        link: "https://fanfighters.s11o.me/",
+        linkText: "https://fanfighters.s11o.me/",
         stack: ["Javascript", "HTML/CSS", "Tailwindcss"],
       },
     ];
