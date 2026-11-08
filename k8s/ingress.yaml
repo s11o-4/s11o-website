@@ -5,8 +5,15 @@ metadata:
   namespace: s11o-website
   labels:
     app: s11o-website
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
-  ingressClassName: traefik
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - s11o.me
+        - www.s11o.me
+      secretName: s11o-website-tls
   rules:
     - host: s11o.me
       http:
