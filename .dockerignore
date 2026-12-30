@@ -2,8 +2,11 @@
 .git
 .gitignore
 
+# Dependencies — installed inside the image
+node_modules/
+
 # Build output — recompiled inside the image
-build/
+dist/
 
 # Secrets and environment
 .env

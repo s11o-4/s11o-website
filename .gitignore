@@ -1,3 +1,9 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
 # Secrets — never commit these
 *.pem
 *.key
@@ -7,10 +13,8 @@ github.pub
 .env
 .env.*
 
-# Build output
-build/
-*.exe
-*.test
+# Logs
+npm-debug.log*
 
 # OS junk
 .DS_Store
